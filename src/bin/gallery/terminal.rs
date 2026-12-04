@@ -388,6 +388,8 @@ mod tests {
         let offline = summary(&report(Stop::Exhausted), &folder(true), Style(false));
         #[cfg(unix)]
         assert!(offline.contains("Gallery  file:///tmp/archive/index.html"));
+        #[cfg(not(unix))]
+        let _ = offline;
         let indexed = summary(&report(Stop::Exhausted), &folder(false), Style(false));
         #[cfg(unix)]
         assert!(indexed.contains("Index  file:///tmp/archive/index.json"));
