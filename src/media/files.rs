@@ -6,11 +6,14 @@
 //! validated digest, extension and width, never from remote or user text.
 
 use std::{
-    fs::{self, File, OpenOptions},
+    fs::{self, OpenOptions},
     io::{self, Write},
     path::{Path, PathBuf},
     sync::atomic::{AtomicU64, Ordering},
 };
+
+#[cfg(unix)]
+use std::fs::File;
 
 use anyhow::{Context, Result, bail, ensure};
 
