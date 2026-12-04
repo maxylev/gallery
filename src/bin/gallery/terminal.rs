@@ -7,8 +7,8 @@ use std::{
     path::Path,
 };
 
-use url::Url;
 use gallery::{Outcome, Progress, Report, Stop};
+use url::Url;
 
 /// ANSI styling, enabled only for terminals and when `NO_COLOR` is unset.
 #[derive(Clone, Copy)]

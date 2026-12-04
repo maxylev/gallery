@@ -8,11 +8,11 @@ use std::{
 };
 
 use anyhow::{Context, Result, bail};
-use serde::Serialize;
 use gallery::{
     Challenge, Config, Db, Interrupt, Progress, Report, Sink, SiteSink, Stop,
     db::galleries::{self, Gallery, NewGallery},
 };
+use serde::Serialize;
 
 use crate::{
     args::{CollectArgs, Common, OnChallenge, RunArgs, SimilarArgs, UploadArgs},
