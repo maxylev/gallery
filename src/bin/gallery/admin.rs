@@ -70,7 +70,7 @@ pub(crate) fn gallery(
                     );
                 }
                 if listing.has_more {
-                    eprintln!("yandex: more galleries follow; use --page {}", page + 1);
+                    eprintln!("gallery: more galleries follow; use --page {}", page + 1);
                 }
             }
         }
@@ -144,7 +144,7 @@ pub(crate) fn gallery(
             if wants_json(common) {
                 print_json(&updated)?;
             } else {
-                eprintln!("yandex: updated {}", updated.slug);
+                eprintln!("gallery: updated {}", updated.slug);
             }
         }
         GalleryCommand::Delete { slug, yes } => {
@@ -158,7 +158,7 @@ pub(crate) fn gallery(
                 galleries::delete_with_media(&db, &media, current.id)?,
                 "the gallery was deleted meanwhile"
             );
-            eprintln!("yandex: deleted {slug}");
+            eprintln!("gallery: deleted {slug}");
         }
     }
     Ok(ExitCode::SUCCESS)
@@ -325,7 +325,7 @@ pub(crate) fn user(common: &Common, config: &Config, command: UserCommand) -> Re
             if wants_json(common) {
                 print_json(&created)?;
             } else {
-                eprintln!("yandex: added {}", describe_user(&created));
+                eprintln!("gallery: added {}", describe_user(&created));
             }
         }
         UserCommand::List => {
@@ -364,7 +364,7 @@ pub(crate) fn user(common: &Common, config: &Config, command: UserCommand) -> Re
             if wants_json(common) {
                 print_json(&updated)?;
             } else {
-                eprintln!("yandex: updated {}", describe_user(&updated));
+                eprintln!("gallery: updated {}", describe_user(&updated));
             }
         }
         UserCommand::Remove { name, yes } => {
@@ -377,7 +377,7 @@ pub(crate) fn user(common: &Common, config: &Config, command: UserCommand) -> Re
                 db.write_quiet(|tx| users::remove(tx, current.id))?,
                 "the user was removed meanwhile"
             );
-            eprintln!("yandex: removed {name}");
+            eprintln!("gallery: removed {name}");
         }
     }
     Ok(ExitCode::SUCCESS)
@@ -399,7 +399,7 @@ pub(crate) fn token(common: &Common, config: &Config, command: TokenCommand) -> 
                 print_json(&serde_json::json!({ "token": secret, "info": info }))?;
             } else {
                 eprintln!(
-                    "yandex: token {} created for {}. It is shown only once:",
+                    "gallery: token {} created for {}. It is shown only once:",
                     info.id, owner.name
                 );
                 println!("{secret}");
@@ -433,7 +433,7 @@ pub(crate) fn token(common: &Common, config: &Config, command: TokenCommand) -> 
                 db.write_quiet(|tx| users::revoke_token(tx, id))?,
                 "there is no token {id}"
             );
-            eprintln!("yandex: revoked token {id}");
+            eprintln!("gallery: revoked token {id}");
         }
     }
     Ok(ExitCode::SUCCESS)

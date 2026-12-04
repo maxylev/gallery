@@ -1,13 +1,13 @@
 # A production configuration for one server behind Caddy.
-# Install it as /etc/yandex/config.toml and run:
-#   yandex site serve --config /etc/yandex/config.toml
+# Install it as /etc/gallery/config.toml and run:
+#   gallery site serve --config /etc/gallery/config.toml
 # Every key, with its default, is in the repository's config.example.toml and in
 # https://maxylev.github.io/gallery/reference/configuration
 #
-# Secrets (OPENAI_API_KEY) belong in /etc/yandex/yandex.env, not here. Any key
+# Secrets (OPENAI_API_KEY) belong in /etc/gallery/gallery.env, not here. Any key
 # can also be set by an environment variable: YANDEX_SITE__BASE_URL, ...
 
-data_dir = "/var/lib/yandex"
+data_dir = "/var/lib/gallery"
 
 [server]
 bind = "127.0.0.1"

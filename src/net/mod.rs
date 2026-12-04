@@ -54,12 +54,15 @@ use crate::{
 pub use crate::config::ProxyScope as Scope;
 
 const MAX_REDIRECTS: usize = 5;
-const USER_AGENT: &str = concat!("yandex-archive/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("gallery-archive/", env!("CARGO_PKG_VERSION"));
 
 /// Install ring as the process-wide rustls provider. reqwest is built without
 /// a provider and panics when a client is built before one is installed, so
 /// call this before building any client. Repeated calls are harmless.
 pub fn install_crypto_provider() {
+    // rustls 0.23.48 deprecates ring's provider while there is no replacement
+    // provider compatible with this crate's no-CMake musl build.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
 

@@ -9,7 +9,7 @@ of galleries.
 
 The files used here are in the repository's
 [`deploy/`](https://github.com/maxylev/gallery/tree/main/deploy) folder:
-`yandex.service`, `Caddyfile`, `config.example.toml`, and `docker-compose.yml`.
+`gallery.service`, `Caddyfile`, `config.example.toml`, and `docker-compose.yml`.
 
 ## Before you start
 
@@ -30,10 +30,10 @@ sudo install -d -m 0750 -o root   -g gallery /etc/gallery          # configurati
 | Path | Purpose |
 | --- | --- |
 | `/usr/local/bin/gallery` | The binary |
-| `/etc/yandex/config.toml` | Settings (readable by the service user) |
-| `/etc/yandex/yandex.env` | Secrets, such as `OPENAI_API_KEY` (mode 0640) |
+| `/etc/gallery/config.toml` | Settings (readable by the service user) |
+| `/etc/gallery/gallery.env` | Secrets, such as `OPENAI_API_KEY` (mode 0640) |
 | `/var/lib/gallery` | `data_dir`: database, media, thumbnails |
-| `/etc/yandex/theme` | Optional `theme_dir` |
+| `/etc/gallery/theme` | Optional `theme_dir` |
 
 ## 2. Get the binary
 
@@ -63,10 +63,10 @@ Check it: `gallery --version`.
 ## 3. Configure
 
 ```sh
-sudo curl -o /etc/yandex/config.toml \
+sudo curl -o /etc/gallery/config.toml \
   https://raw.githubusercontent.com/maxylev/gallery/main/deploy/config.example.toml
-sudo chown root:gallery /etc/yandex/config.toml && sudo chmod 0640 /etc/yandex/config.toml
-sudoedit /etc/yandex/config.toml
+sudo chown root:gallery /etc/gallery/config.toml && sudo chmod 0640 /etc/gallery/config.toml
+sudoedit /etc/gallery/config.toml
 ```
 
 The keys that matter first:
@@ -83,13 +83,13 @@ The keys that matter first:
 Secrets go in the environment file, not the config:
 
 ```sh
-sudo install -m 0640 -o root -g gallery /dev/null /etc/yandex/yandex.env
-echo 'OPENAI_API_KEY=sk-...' | sudo tee -a /etc/yandex/yandex.env >/dev/null
+sudo install -m 0640 -o root -g gallery /dev/null /etc/gallery/gallery.env
+echo 'OPENAI_API_KEY=sk-...' | sudo tee -a /etc/gallery/gallery.env >/dev/null
 ```
 
 Check the file without starting the server: any `gallery site …` command
 validates it and names the offending key, for example
-`gallery site --config /etc/yandex/config.toml gallery list`.
+`gallery site --config /etc/gallery/config.toml gallery list`.
 
 ::: warning The admin path is obscurity, not authentication
 `robots.txt` does not mention `admin.path`, and every staff response carries
@@ -102,16 +102,16 @@ layer, not the lock.
 ## 4. Run it with systemd
 
 ```sh
-sudo curl -o /etc/systemd/system/yandex.service \
-  https://raw.githubusercontent.com/maxylev/gallery/main/deploy/yandex.service
+sudo curl -o /etc/systemd/system/gallery.service \
+  https://raw.githubusercontent.com/maxylev/gallery/main/deploy/gallery.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now gallery
 sudo systemctl status gallery
 curl -s http://127.0.0.1:8787/healthz        # ok
 ```
 
-The unit runs `gallery site serve --config /etc/yandex/config.toml` as the
-`gallery` user. It reads `/etc/yandex/yandex.env`, may write only
+The unit runs `gallery site serve --config /etc/gallery/config.toml` as the
+`gallery` user. It reads `/etc/gallery/gallery.env`, may write only
 `/var/lib/gallery` (`ProtectSystem=strict`, `ReadWritePaths`), and is hardened
 with `NoNewPrivileges`, `PrivateTmp`, `PrivateDevices`, restricted address
 families and system calls, no capabilities, and `MemoryDenyWriteExecute`. If a
@@ -164,7 +164,7 @@ service user, with the same configuration:
 
 ```sh
 printf '%s\n' 'a long, unique password' | sudo -u gallery gallery site \
-  --config /etc/yandex/config.toml user add admin --role admin --password-stdin
+  --config /etc/gallery/config.toml user add admin --role admin --password-stdin
 ```
 
 Open `https://images.example.com/staff-9f2c71b4/` (your `admin_path`), sign in,
@@ -175,18 +175,18 @@ For commands that need the API key (`site enrich`, `collect --enrich`), load
 the environment file too:
 
 ```sh
-sudo tee /usr/local/bin/yandexctl >/dev/null <<'SH'
+sudo tee /usr/local/bin/galleryctl >/dev/null <<'SH'
 #!/bin/sh
 # Run the gallery CLI against the production site as the service user.
-exec sudo -u gallery sh -c 'set -a; . /etc/yandex/yandex.env; exec /usr/local/bin/gallery site --config /etc/yandex/config.toml "$@"' sh "$@"
+exec sudo -u gallery sh -c 'set -a; . /etc/gallery/gallery.env; exec /usr/local/bin/gallery site --config /etc/gallery/config.toml "$@"' sh "$@"
 SH
-sudo chmod +x /usr/local/bin/yandexctl
-yandexctl gallery list
+sudo chmod +x /usr/local/bin/galleryctl
+galleryctl gallery list
 ```
 
 ## 7. Collect, then submit the sitemap
 
-Create a few galleries (from the staff bar or `yandexctl collect "red fox"
+Create a few galleries (from the staff bar or `galleryctl collect "red fox"
 --limit 60`) and open one in a private window to check it. Then tell search
 engines about the site; see [Search engines](./seo).
 
@@ -199,8 +199,8 @@ mode), never by copying `yandex.db` alone:
 
 ```sh
 sudo install -d -m 0750 -o gallery -g gallery /var/backups/gallery
-sudo -u gallery sqlite3 /var/lib/yandex/yandex.db ".backup '/var/backups/yandex/yandex-$(date +%F).db'"
-sudo -u gallery rsync -a /var/lib/yandex/media/ /var/backups/yandex/media/
+sudo -u gallery sqlite3 /var/lib/gallery/yandex.db ".backup '/var/backups/yandex/yandex-$(date +%F).db'"
+sudo -u gallery rsync -a /var/lib/gallery/media/ /var/backups/yandex/media/
 ```
 
 Media files are immutable and named by their hash, so `rsync` (or any
@@ -210,11 +210,11 @@ keep several generations of the database, and copy them off the machine
 
 For continuous replication of the database, [Litestream](https://litestream.io)
 can stream the SQLite file to object storage; point it at
-`/var/lib/yandex/yandex.db`. It works with WAL mode, which the server uses.
+`/var/lib/gallery/yandex.db`. It works with WAL mode, which the server uses.
 
 **Restore:** stop the service, put the backed-up database at
-`/var/lib/yandex/yandex.db` (remove any old `yandex.db-wal` and `yandex.db-shm`),
-restore `media/`, fix the owner with `chown -R yandex:gallery /var/lib/gallery`, and
+`/var/lib/gallery/yandex.db` (remove any old `yandex.db-wal` and `yandex.db-shm`),
+restore `media/`, fix the owner with `chown -R gallery:gallery /var/lib/gallery`, and
 start the service.
 
 ## Log rotation

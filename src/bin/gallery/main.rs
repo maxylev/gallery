@@ -1,6 +1,6 @@
 //! Command-line interface of the Yandex Images archive and gallery site.
 //!
-//! `yandex "query" --output DIR` fills a folder archive; `yandex site …` runs
+//! `gallery "query" --output DIR` fills a folder archive; `gallery site …` runs
 //! the self-hosted site.
 
 mod admin;
@@ -40,16 +40,16 @@ fn handle_ctrl_c(interrupt: Interrupt) {
     };
     let installed = ctrlc::set_handler(move || {
         if PROMPTING.load(Ordering::SeqCst) || PRESSES.fetch_add(1, Ordering::SeqCst) > 0 {
-            eprintln!("{clear}yandex: stopped. Completed work is saved.");
+            eprintln!("{clear}gallery: stopped. Completed work is saved.");
             std::process::exit(130);
         }
         interrupt.trigger();
         eprintln!(
-            "{clear}yandex: stopping after the current request… (press Ctrl+C again to quit now)"
+            "{clear}gallery: stopping after the current request… (press Ctrl+C again to quit now)"
         );
     });
     if let Err(error) = installed {
-        eprintln!("yandex: Ctrl+C will stop without finishing the current request: {error}");
+        eprintln!("gallery: Ctrl+C will stop without finishing the current request: {error}");
     }
 }
 
@@ -110,7 +110,7 @@ fn main() -> ExitCode {
     match run(Cli::parse()) {
         Ok(code) => code,
         Err(error) => {
-            eprintln!("yandex: {error:#}");
+            eprintln!("gallery: {error:#}");
             if error
                 .downcast_ref::<Challenge>()
                 .is_some_and(|challenge| challenge.can_import_results)
@@ -131,7 +131,7 @@ mod tests {
         Cli::try_parse_from(std::iter::once("yandex").chain(args.iter().copied()))
     }
 
-    /// Parse `yandex site <args>`.
+    /// Parse `gallery site <args>`.
     fn site(args: &[&str]) -> Result<SiteArgs, clap::Error> {
         let args: Vec<_> = std::iter::once("site")
             .chain(args.iter().copied())

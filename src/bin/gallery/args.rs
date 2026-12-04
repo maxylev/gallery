@@ -8,7 +8,7 @@ use gallery::{
     db::{galleries::GalleryStatus, users::Role},
 };
 
-/// `yandex "query" --output DIR` archives into a folder; `yandex site …` runs the site.
+/// `gallery "query" --output DIR` archives into a folder; `gallery site …` runs the site.
 #[derive(Debug, Parser)]
 #[command(
     version,
@@ -62,7 +62,7 @@ pub(crate) struct ArchiveArgs {
     /// Override offline = true from a TOML configuration.
     #[arg(long)]
     pub(crate) no_offline: bool,
-    /// Run the site (shorthand for `yandex site serve`; --output names its data directory).
+    /// Run the site (shorthand for `gallery site serve`; --output names its data directory).
     #[arg(long, conflicts_with_all = ["input", "similar_to", "similar_to_file", "render_existing", "from_html"])]
     pub(crate) serve: bool,
     /// Address for --serve to listen on (default: 127.0.0.1; use 0.0.0.0 in a container).
@@ -120,7 +120,7 @@ pub(crate) struct ArchiveArgs {
     pub(crate) no_enrich: bool,
 }
 
-/// `yandex site …`.
+/// `gallery site …`.
 #[derive(Debug, Args)]
 pub(crate) struct SiteArgs {
     #[command(flatten)]
@@ -163,7 +163,7 @@ pub(crate) enum Command {
     Similar(SimilarArgs),
     /// Add a picture from your computer to a gallery and collect similar images.
     Upload(UploadArgs),
-    /// Publish a folder archive (made by `yandex "query" --output DIR`) as a gallery.
+    /// Publish a folder archive (made by `gallery "query" --output DIR`) as a gallery.
     Import {
         /// The archive folder (a version 1 or 2 `index.json`).
         dir: PathBuf,

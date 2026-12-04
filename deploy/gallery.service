@@ -1,28 +1,28 @@
-# systemd unit for the yandex website.
+# systemd unit for the Gallery website.
 #
-#   sudo useradd --system --home-dir /var/lib/yandex --shell /usr/sbin/nologin yandex
-#   sudo install -m 0755 yandex /usr/local/bin/yandex
-#   sudo install -d -m 0750 -o root -g yandex /etc/yandex
-#   sudo install -m 0640 -o root -g yandex config.example.toml /etc/yandex/config.toml
-#   sudo install -m 0640 -o root -g yandex /dev/null /etc/yandex/yandex.env
-#   sudo cp yandex.service /etc/systemd/system/
-#   sudo systemctl daemon-reload && sudo systemctl enable --now yandex
+#   sudo useradd --system --home-dir /var/lib/gallery --shell /usr/sbin/nologin gallery
+#   sudo install -m 0755 gallery /usr/local/bin/gallery
+#   sudo install -d -m 0750 -o root -g gallery /etc/gallery
+#   sudo install -m 0640 -o root -g gallery config.example.toml /etc/gallery/config.toml
+#   sudo install -m 0640 -o root -g gallery /dev/null /etc/gallery/gallery.env
+#   sudo cp gallery.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now gallery
 
 [Unit]
-Description=yandex image gallery website
+Description=Gallery image archive and website
 Documentation=https://maxylev.github.io/gallery/guide/deploy
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=yandex
-Group=yandex
-# Secrets such as OPENAI_API_KEY (and YANDEX_* overrides) go here, not in the
+User=gallery
+Group=gallery
+# Secrets such as OPENAI_API_KEY (and YANDEX_* compatibility overrides) go here, not in the
 # configuration file. The leading "-" makes the file optional.
-EnvironmentFile=-/etc/yandex/yandex.env
+EnvironmentFile=-/etc/gallery/gallery.env
 Environment=YANDEX_LOG=info
-ExecStart=/usr/local/bin/yandex site serve --config /etc/yandex/config.toml
+ExecStart=/usr/local/bin/gallery site serve --config /etc/gallery/config.toml
 # The server finishes in-flight requests (up to 10 s), flushes view counters,
 # and puts running jobs back in the queue when it gets SIGTERM.
 TimeoutStopSec=30
@@ -30,12 +30,12 @@ Restart=on-failure
 RestartSec=3
 LimitNOFILE=65536
 
-# /var/lib/yandex is created, owned by the service user, and the only place the
-# service may write. Set data_dir = "/var/lib/yandex" in the configuration.
-StateDirectory=yandex
+# /var/lib/gallery is created, owned by the service user, and the only place the
+# service may write. Set data_dir = "/var/lib/gallery" in the configuration.
+StateDirectory=gallery
 StateDirectoryMode=0750
-WorkingDirectory=/var/lib/yandex
-ReadWritePaths=/var/lib/yandex
+WorkingDirectory=/var/lib/gallery
+ReadWritePaths=/var/lib/gallery
 UMask=0027
 
 # Hardening.

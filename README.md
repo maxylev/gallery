@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/public/logo.svg" width="96" height="96" alt="gallery logo"></p>
 
-<h1 align="center">yandex</h1>
+<h1 align="center">gallery</h1>
 
 <p align="center">
   Archive Yandex Images results on your own disk, or run them as a fast, search-engine-indexable image website.<br>

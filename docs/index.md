@@ -118,8 +118,8 @@ gallery --serve
 <div class="yx-terminal-bar"><span></span><span></span><span></span></div>
 
 <pre><span class="c-dim">$</span> gallery "Macro photography nature" --output nature --offline --progress
-<span class="c-dim">yandex:</span> <span class="c-ok">✓</span> page 1: 30 results, 26 new
-<span class="c-dim">yandex:</span> <span class="c-ok">✓</span> page 2: 30 results, 30 new
+<span class="c-dim">gallery:</span> <span class="c-ok">✓</span> page 1: 30 results, 26 new
+<span class="c-dim">gallery:</span> <span class="c-ok">✓</span> page 2: 30 results, 30 new
 <span class="c-ok">✓</span> <span class="c-b">Read 2 results pages — the --max-pages limit. Raise it to continue.</span>
 
   Saved                  56

@@ -1,6 +1,6 @@
 //! Moving galleries between the two modes: publish a folder archive into the
-//! site (`yandex site import`) and write a site gallery back to a folder
-//! (`yandex site export`).
+//! site (`gallery site import`) and write a site gallery back to a folder
+//! (`gallery site export`).
 
 use std::{collections::HashMap, fs, path::Path};
 

@@ -91,7 +91,7 @@ pub(crate) struct Item<'a> {
 /// The command that archives Yandex similar results for one local image.
 pub(crate) fn similar_command(id: &str) -> String {
     format!(
-        "yandex --similar-to {id} --output . --offline --progress \
+        "gallery --similar-to {id} --output . --offline --progress \
          --max-pages {DEFAULT_MAX_PAGES} --limit {DEFAULT_LIMIT}"
     )
 }

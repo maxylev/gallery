@@ -12,25 +12,25 @@ changes.
 ## Two modes, one core
 
 1. **Archive mode (the default, unchanged experience).**
-   `yandex "query" --output DIR --offline` saves originals plus a JSON index
+   `gallery "query" --output DIR --offline` saves originals plus a JSON index
    into a folder and builds a self-contained offline `index.html` gallery that
    opens from disk with no server. All existing top-level CLI flags keep
    working (`--similar-to`, `--similar-to-file`, `--from-html`,
    `--render-existing`, `--on-challenge`, filters, `--config`). The index
    gains the richer result metadata (source page URL, page title, domain,
    snippet, alt) and the offline gallery shows it.
-2. **Site mode (opt-in).** `yandex --serve` / `yandex site serve` runs the
+2. **Site mode (opt-in).** `gallery --serve` / `gallery site serve` runs the
    public, indexable web application described below, backed by SQLite in a
    data directory. Folder archives can be published into a site with
-   `yandex site import DIR`, and a site gallery can be exported back to a
-   folder archive with `yandex site export SLUG DIR`.
+   `gallery site import DIR`, and a site gallery can be exported back to a
+   folder archive with `gallery site export SLUG DIR`.
 
 Both modes share discovery, transport (proxy pool, SSRF guard), media
 validation, evaluation and LLM enrichment. The collection pipeline writes
 through the `archive::Sink` trait with two implementations: `FolderSink`
 (`src/storage/`: folder + `index.json` + offline gallery) and `SiteSink`
 (`src/archive/site.rs`: database + content-addressed media). The pipeline has
-no mode-specific branches; everything that differs is a `Sink` method. When `yandex --serve` binds to a loopback address and no staff users
+no mode-specific branches; everything that differs is a `Sink` method. When `gallery --serve` binds to a loopback address and no staff users
 exist, the local operator is treated as admin, so local use needs no login,
 exactly like the old local server.
 
@@ -132,7 +132,7 @@ src/
                     in a 5-minute, per-session `AuthState` slot, the POST answers 303 and the dashboard
                     shows it once: Post/Redirect/Get)
     templates/admin/, partials/staff_bar.html, static/{css/staff.css, js/staff*.js}   staff UI
-  bin/yandex/       CLI
+  bin/gallery/       CLI
 ```
 
 ## Data model (SQLite)
@@ -370,7 +370,7 @@ Roles: `admin` (everything, including users and tokens) and `moderator`
 `own` = galleries whose `owner_id` is the user. Date bounds restrict which
 items (by `added_at`) the moderator may edit, move or delete. Every write
 endpoint calls one `authorize(principal, action, target)` function (`web/authz.rs`). Users and
-tokens are managed with the CLI (`yandex site user …`, `yandex site token …`) and in the
+tokens are managed with the CLI (`gallery site user …`, `gallery site token …`) and in the
 admin pages.
 
 `Action` is the eight listed above plus the admin-only `users`, `tokens` and `settings`; `Target` is
@@ -396,8 +396,8 @@ counted in UTC days from the `jobs` table. Buttons in the UI come from the same 
 - `index.json` version 2 adds `page_url`, `page_title`, `page_domain`,
   `snippet` and `alt` per entry and renames the entry's `source` to
   `listing_url` (version 1 files are read and upgraded on the next write).
-- `yandex site import DIR` publishes a folder archive into a gallery;
-  `yandex site export SLUG DIR` writes a gallery as a folder archive.
+- `gallery site import DIR` publishes a folder archive into a gallery;
+  `gallery site export SLUG DIR` writes a gallery as a folder archive.
 - Jobs (`search`, `similar`, `upload`, `enrich`) are rows in `jobs`; a runner
   thread pool executes them (`collect.workers`, default 1) so they survive
   restarts. CAPTCHA: rotate to another proxy when allowed; if none is left,
@@ -503,7 +503,7 @@ gallery has none or the current one is AI-written (`description_source`; any
 staff edit sets `staff`). A failure marks the image `failed` with a reason; a
 persistent provider rate limit ends the run and leaves the rest untouched. With
 `enrich.enabled` and `enrich.auto`, `SiteSink` marks new images `pending` and
-`finish()` queues one `enrich` job per gallery (`yandex site enrich` runs the
+`finish()` queues one `enrich` job per gallery (`gallery site enrich` runs the
 backlog and completes queued jobs; the Phase B runner executes them too).
 
 Folder archive: with `enrich.enabled` and `enrich.auto` (or `--enrich`),
@@ -603,29 +603,29 @@ and `archive.offline`), distinct from the site's `data_dir`.
 The top-level command is the archive mode and stays as it was:
 
 ```
-yandex "<query or Yandex URL>" --output DIR [--offline] [--limit N] …
-yandex --similar-to IMAGE_ID --output DIR
-yandex --similar-to-file FILE --output DIR
-yandex --render-existing --output DIR
-yandex "<query>" --enrich | --no-enrich  # AI text for new entries / force it off
-yandex --serve [--output DATA_DIR]      # shorthand for `yandex site serve --data-dir DATA_DIR`
+gallery "<query or Yandex URL>" --output DIR [--offline] [--limit N] …
+gallery --similar-to IMAGE_ID --output DIR
+gallery --similar-to-file FILE --output DIR
+gallery --render-existing --output DIR
+gallery "<query>" --enrich | --no-enrich  # AI text for new entries / force it off
+gallery --serve [--output DATA_DIR]      # shorthand for `gallery site serve --data-dir DATA_DIR`
 ```
 
-`yandex site` is a clap subcommand (`args_conflicts_with_subcommands`), so a
+`gallery site` is a clap subcommand (`args_conflicts_with_subcommands`), so a
 query that is literally `site` needs a different spelling.
 
-Site mode lives under `yandex site`:
+Site mode lives under `gallery site`:
 
 ```
-yandex site serve [--config FILE] [--data-dir DIR] [--bind IP] [--port N]
-yandex site collect "<query or Yandex URL>" [--gallery SLUG] [--limit N] [--max-pages N] [--enrich|--no-enrich]
-yandex site similar --gallery SLUG --image KEY
-yandex site upload FILE [--gallery SLUG]
-yandex site import DIR [--gallery SLUG]   /  yandex site export SLUG DIR
-yandex site gallery list|show|edit|delete
-yandex site enrich (--gallery SLUG | --all) [--limit N] [--retry-failed]
-yandex site user add|list|edit|remove
-yandex site token create|list|revoke
+gallery site serve [--config FILE] [--data-dir DIR] [--bind IP] [--port N]
+gallery site collect "<query or Yandex URL>" [--gallery SLUG] [--limit N] [--max-pages N] [--enrich|--no-enrich]
+gallery site similar --gallery SLUG --image KEY
+gallery site upload FILE [--gallery SLUG]
+gallery site import DIR [--gallery SLUG]   /  gallery site export SLUG DIR
+gallery site gallery list|show|edit|delete
+gallery site enrich (--gallery SLUG | --all) [--limit N] [--retry-failed]
+gallery site user add|list|edit|remove
+gallery site token create|list|revoke
 ```
 
 Agents can use either the CLI on the server or the JSON API with a bearer token

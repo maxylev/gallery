@@ -119,7 +119,7 @@ impl Default for Config {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ArchiveConfig {
-    /// The folder archive written by `yandex "query"` (images, `index.json`
+    /// The folder archive written by `gallery "query"` (images, `index.json`
     /// and the offline gallery). Distinct from the site's `data_dir`.
     pub output: PathBuf,
     /// Also build the self-contained offline gallery (`index.html`) in `output`.

@@ -2,14 +2,14 @@ import { defineConfig } from 'vitepress'
 
 // GitHub Pages serves the site from /<repository>/. The workflow sets
 // DOCS_BASE from the repository name; use "/" for a custom domain.
-const base = process.env.DOCS_BASE ?? '/yandex/'
+const base = process.env.DOCS_BASE ?? '/gallery/'
 const repository = 'https://github.com/maxylev/gallery'
 
 export default defineConfig({
   base,
   lang: 'en-US',
-  title: 'yandex',
-  titleTemplate: ':title · yandex',
+  title: 'gallery',
+  titleTemplate: ':title · gallery',
   description:
     'Archive Yandex Images results to a folder with an offline gallery, or run them as a fast, search-engine-indexable image website.',
   cleanUrls: true,
@@ -26,7 +26,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/getting-started', activeMatch: '/guide/' },
       { text: 'Reference', link: '/reference/cli', activeMatch: '/reference/' },
-      { text: 'crates.io', link: 'https://crates.io/crates/yandex' },
+      { text: 'crates.io', link: 'https://crates.io/crates/gallery' },
     ],
     sidebar: [
       {

@@ -55,7 +55,7 @@ impl Operation<'_> {
                 // Show the picture's ID before searching: a saved results page
                 // for it is imported with `--similar-to <ID> --from-html`.
                 let picture = gallery::collect_picture(file, sink)?;
-                eprintln!("yandex: the picture is image {}", picture.key);
+                eprintln!("gallery: the picture is image {}", picture.key);
                 gallery::collect_similar(&picture.key, results_url, sink, progress, retry)
             }
         }
@@ -85,13 +85,13 @@ impl Operation<'_> {
     fn site_import_hint(self, gallery: &str) -> String {
         match self {
             Self::Search { .. } => format!(
-                "yandex site collect '<results URL from the browser>' --gallery {gallery} --from-html results.html --progress"
+                "gallery site collect '<results URL from the browser>' --gallery {gallery} --from-html results.html --progress"
             ),
             Self::Similar { image, .. } => format!(
-                "yandex site similar --gallery {gallery} --image {image} --results-url '<results URL from the browser>' --from-html results.html --progress"
+                "gallery site similar --gallery {gallery} --image {image} --results-url '<results URL from the browser>' --from-html results.html --progress"
             ),
             Self::Upload { file, .. } => format!(
-                "yandex site upload {} --gallery {gallery} --results-url '<results URL from the browser>' --from-html results.html --progress",
+                "gallery site upload {} --gallery {gallery} --results-url '<results URL from the browser>' --from-html results.html --progress",
                 file.display()
             ),
         }
@@ -278,7 +278,7 @@ fn execute(
     let report = match drive(&mut sink, operation, import, on_challenge, common.progress) {
         Ok(report) => report,
         Err(error) => {
-            eprintln!("yandex: {error:#}");
+            eprintln!("gallery: {error:#}");
             if error
                 .downcast_ref::<Challenge>()
                 .is_some_and(|challenge| challenge.can_import_results)
@@ -293,7 +293,7 @@ fn execute(
         }
     };
     if let Some(next) = &report.next_page {
-        eprintln!("yandex: next results page to open and save in your browser:\n  {next}");
+        eprintln!("gallery: next results page to open and save in your browser:\n  {next}");
     }
     if common.json || !io::stdout().is_terminal() {
         let output = Output {

@@ -1,4 +1,4 @@
-//! `yandex site enrich`: AI text for the pictures of the site.
+//! `gallery site enrich`: AI text for the pictures of the site.
 
 use std::{
     io::{self, IsTerminal, Write},
@@ -62,12 +62,12 @@ pub(crate) fn enrich(common: &Common, config: Config, args: EnrichArgs) -> Resul
                 );
                 if clear.is_empty() {
                     eprintln!(
-                        "yandex: enriched {}/{} ({outcome})",
+                        "gallery: enriched {}/{} ({outcome})",
                         event.handled, event.total
                     );
                 } else {
                     eprint!(
-                        "{clear}yandex: enriched {}/{} ({outcome})",
+                        "{clear}gallery: enriched {}/{} ({outcome})",
                         event.handled, event.total
                     );
                     let _ = io::stderr().flush();

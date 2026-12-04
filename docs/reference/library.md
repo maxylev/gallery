@@ -60,7 +60,7 @@ slug, owner_id)` finds or creates the gallery for an input. `import_folder` and
 
 ## Run the website
 
-`yandex::web::run(config)` opens `config.data_dir` and serves until Ctrl+C or
+`gallery::web::run(config)` opens `config.data_dir` and serves until Ctrl+C or
 SIGTERM, as `gallery site serve` does. For embedding, build an `AppState` with
 `web::AppState::new(config, db)` and use `web::app(state)` (an axum `Router`) or
 `web::serve(state, listener, shutdown)`.

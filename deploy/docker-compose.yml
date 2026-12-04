@@ -8,7 +8,7 @@
 #
 # Create the first admin (there is no loopback shortcut inside a container):
 #   printf '%s\n' 'a long password' | \
-#     docker compose exec -T app yandex site user add admin --role admin --password-stdin
+#     docker compose exec -T app gallery site user add admin --role admin --password-stdin
 #
 # In compose-config.toml set:
 #   data_dir = "/data"
@@ -21,7 +21,7 @@ services:
     # To build the image from the repository instead:
     # build: { context: .., dockerfile: Dockerfile }
     restart: unless-stopped
-    command: ["site", "serve", "--bind", "0.0.0.0", "--data-dir", "/data", "--config", "/etc/yandex/config.toml"]
+    command: ["site", "serve", "--bind", "0.0.0.0", "--data-dir", "/data", "--config", "/etc/gallery/config.toml"]
     environment:
       # Any YANDEX_<SECTION>__<KEY> variable overrides the file.
       YANDEX_SITE__BASE_URL: "https://${DOMAIN:?set DOMAIN in .env}"
@@ -30,7 +30,7 @@ services:
       OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
     volumes:
       - app-data:/data
-      - ./compose-config.toml:/etc/yandex/config.toml:ro
+      - ./compose-config.toml:/etc/gallery/config.toml:ro
     # Not published on the host: only Caddy reaches it.
     expose:
       - "8787"

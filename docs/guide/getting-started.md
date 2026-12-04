@@ -57,8 +57,8 @@ originals were tried, and what happened to them. When the run ends, a terminal
 gets a short summary:
 
 ```text
-yandex: ✓ page 1: 30 results, 26 new
-yandex: ✓ page 2: 30 results, 30 new
+gallery: ✓ page 1: 30 results, 26 new
+gallery: ✓ page 2: 30 results, 30 new
 ✓ Read 2 results pages — the --max-pages limit. Raise it to continue.
 
   Saved                  56

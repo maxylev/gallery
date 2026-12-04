@@ -126,7 +126,7 @@ impl ProgressView {
                     let line = self.bar();
                     self.status(&line);
                 } else {
-                    eprintln!("yandex: original {attempt}/{limit}: {label}");
+                    eprintln!("gallery: original {attempt}/{limit}: {label}");
                 }
             }
             Progress::UploadingImage => self.status("uploading the image to Yandex…"),
@@ -153,7 +153,7 @@ impl ProgressView {
     /// A line that stays in the scrollback above the status line.
     pub(crate) fn line(&mut self, text: &str) {
         self.clear();
-        eprintln!("yandex: {text}");
+        eprintln!("gallery: {text}");
     }
 
     /// Remove the status line so the summary starts on a clean line.
@@ -167,11 +167,11 @@ impl ProgressView {
 
     fn status(&mut self, text: &str) {
         if self.live {
-            eprint!("{CLEAR_LINE}{} {text}", self.style.dim("yandex:"));
+            eprint!("{CLEAR_LINE}{} {text}", self.style.dim("gallery:"));
             let _ = io::stderr().flush();
             self.status_shown = true;
         } else {
-            eprintln!("yandex: {text}");
+            eprintln!("gallery: {text}");
         }
     }
 

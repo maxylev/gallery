@@ -44,7 +44,7 @@ pub(crate) fn archive_interactive(
             }
             Ok(PromptDecision::Stop) => false,
             Err(error) => {
-                eprintln!("yandex: unable to read verification choice: {error}");
+                eprintln!("gallery: unable to read verification choice: {error}");
                 false
             }
         }
@@ -55,7 +55,7 @@ pub(crate) fn archive_interactive(
         (Err(error), Some((url, html)))
             if error.is::<Challenge>() && error.chain().count() == 1 =>
         {
-            eprintln!("yandex: switching to saved results in the same destination");
+            eprintln!("gallery: switching to saved results in the same destination");
             operation.import(&url, html, collector, progress)
         }
         (result, _) => result,
@@ -68,7 +68,7 @@ fn prompt_challenge(
     output: &mut impl Write,
     mut open: impl FnMut(&str) -> io::Result<()>,
 ) -> io::Result<PromptDecision> {
-    writeln!(output, "\nyandex: {challenge}")?;
+    writeln!(output, "\ngallery: {challenge}")?;
     writeln!(
         output,
         "Solve the CAPTCHA in your browser, then press Enter here to continue. \

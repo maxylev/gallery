@@ -26,7 +26,7 @@ LABEL org.opencontainers.image.title="gallery" \
       org.opencontainers.image.documentation="https://maxylev.github.io/gallery/" \
       org.opencontainers.image.licenses="MIT"
 # The base image already has the root certificate bundle that HTTPS needs.
-RUN adduser -D -H -u 10001 gallery && mkdir /data && chown yandex:gallery /data
+RUN adduser -D -H -u 10001 gallery && mkdir /data && chown gallery:gallery /data
 COPY --from=build /usr/local/bin/gallery /usr/local/bin/gallery
 # The database, media, and thumbnails live in /data. Setting it in the
 # environment keeps `docker exec ... gallery site user add` on the same data.

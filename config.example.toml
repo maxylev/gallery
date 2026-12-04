@@ -1,6 +1,6 @@
 # Every key of the configuration, with its default. Optional keys that have no
 # default are commented out. Copy this file, change what you need, and pass it
-# with `yandex --config yandex.toml ...`.
+# with `gallery --config yandex.toml ...`.
 #
 # Any key can also be set by an environment variable named
 # YANDEX_<SECTION>__<KEY> (two underscores between the parts), which overrides
@@ -15,9 +15,9 @@ data_dir = "data"
 # Collecting images from Yandex.
 # ---------------------------------------------------------------------------
 [archive]
-# The folder written by `yandex "query"`: original images, index.json and, with
+# The folder written by `gallery "query"`: original images, index.json and, with
 # `offline`, a self-contained index.html gallery that opens from disk. This is
-# separate from `data_dir`, which belongs to the site (`yandex site ...`).
+# separate from `data_dir`, which belongs to the site (`gallery site ...`).
 output = "yandex-archive"
 # Also build the offline gallery (index.html) in `output`.
 offline = false
@@ -198,7 +198,7 @@ use_proxy = false
 [enrich]
 enabled = false
 # Enrich pictures as they are collected: the site queues an `enrich` job per
-# gallery (run it with `yandex site enrich`), and the folder archive writes the
+# gallery (run it with `gallery site enrich`), and the folder archive writes the
 # text into index.json and the offline gallery (like --enrich).
 auto = false
 # The language of the generated text; site.default_language when absent.

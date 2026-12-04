@@ -11,17 +11,17 @@ On the server, create a moderator that can only do what the agent needs, and a
 token for it:
 
 ```sh
-# yandexctl is the wrapper from "Deploy on a server"; or add --config yourself
-printf '%s\n' 'a long random password' | yandexctl user add agent --password-stdin \
+# galleryctl is the wrapper from "Deploy on a server"; or add --config yourself
+printf '%s\n' 'a long random password' | galleryctl user add agent --password-stdin \
   --actions create,collect,upload,edit,jobs --galleries own --max-jobs-per-day 100
-yandexctl token create agent --name "daily generator" --expires-in-days 365
+galleryctl token create agent --name "daily generator" --expires-in-days 365
 # yxt_9f3a…   (shown once; store it in a secret manager)
 ```
 
 `--galleries own` limits the agent to galleries it created itself; it cannot
 touch yours. `--max-jobs-per-day` bounds a runaway loop (`quota_exceeded`, HTTP
 429). Leave out `delete` and `move` unless the agent needs them. Revoke with
-`yandexctl token revoke ID`; disable the account with `user edit agent --disable`.
+`galleryctl token revoke ID`; disable the account with `user edit agent --disable`.
 
 Every call sends the token:
 
@@ -128,10 +128,10 @@ same data directory as the running service (the database is WAL-mode SQLite;
 the server notices commits made by other processes):
 
 ```sh
-yandexctl collect "red fox in snow" --limit 60 --gallery red-fox-in-snow --progress
-yandexctl gallery edit red-fox-in-snow --title "Red fox in the snow" --tags animals,fox,winter
-yandexctl enrich --gallery red-fox-in-snow
-yandexctl gallery list --json | jq -r '.items[].slug'
+galleryctl collect "red fox in snow" --limit 60 --gallery red-fox-in-snow --progress
+galleryctl gallery edit red-fox-in-snow --title "Red fox in the snow" --tags animals,fox,winter
+galleryctl enrich --gallery red-fox-in-snow
+galleryctl gallery list --json | jq -r '.items[].slug'
 ```
 
 `--json` output (the default when stdout is not a terminal) is meant for
@@ -146,7 +146,7 @@ and tops them up every day. The list is a tab-separated file, one search per
 line: the gallery's slug (your own stable name for it), the search text in the
 language of the gallery, and tags.
 
-`/etc/yandex/popular-queries.tsv`:
+`/etc/gallery/popular-queries.tsv`:
 
 ```text
 red-fox-in-snow	red fox in snow	animals,fox
@@ -156,14 +156,14 @@ zorro-rojo	zorro rojo en la nieve	animales,zorro
 fox-hi	बर्फ में लोमड़ी	जानवर
 ```
 
-`/usr/local/bin/yandex-daily` (needs `curl` and `jq`):
+`/usr/local/bin/gallery-daily` (needs `curl` and `jq`):
 
 ```bash
 #!/usr/bin/env bash
 # One call per search: it creates the gallery the first time and tops it up later.
 set -euo pipefail
 : "${SITE:?}" "${TOKEN:?}"
-LIST=${LIST:-/etc/yandex/popular-queries.tsv}
+LIST=${LIST:-/etc/gallery/popular-queries.tsv}
 LIMIT=${LIMIT:-40}
 
 call() {  # call METHOD PATH [JSON]; prints the body, fails on HTTP errors, honors 429
@@ -214,22 +214,22 @@ while IFS=$'\t' read -r slug query tags; do
 done < "$LIST"
 ```
 
-`/etc/systemd/system/yandex-daily.service`:
+`/etc/systemd/system/gallery-daily.service`:
 
 ```ini
 [Unit]
 Description=Generate and top up galleries from the daily list
-After=network-online.target yandex.service
+After=network-online.target gallery.service
 
 [Service]
 Type=oneshot
 User=gallery
-EnvironmentFile=/etc/yandex/agent.env        # SITE=https://images.example.com  TOKEN=yxt_…
-ExecStart=/usr/local/bin/yandex-daily
+EnvironmentFile=/etc/gallery/agent.env        # SITE=https://images.example.com  TOKEN=yxt_…
+ExecStart=/usr/local/bin/gallery-daily
 TimeoutStartSec=6h
 ```
 
-`/etc/systemd/system/yandex-daily.timer`:
+`/etc/systemd/system/gallery-daily.timer`:
 
 ```ini
 [Unit]
@@ -245,12 +245,12 @@ WantedBy=timers.target
 ```
 
 ```sh
-sudo install -m 0640 -o root -g gallery /dev/null /etc/yandex/agent.env
-sudo sh -c 'printf "SITE=https://images.example.com\nTOKEN=yxt_…\n" >> /etc/yandex/agent.env'
-sudo chmod +x /usr/local/bin/yandex-daily
-sudo systemctl daemon-reload && sudo systemctl enable --now yandex-daily.timer
-systemctl list-timers yandex-daily.timer
-sudo systemctl start yandex-daily.service          # a first run now
+sudo install -m 0640 -o root -g gallery /dev/null /etc/gallery/agent.env
+sudo sh -c 'printf "SITE=https://images.example.com\nTOKEN=yxt_…\n" >> /etc/gallery/agent.env'
+sudo chmod +x /usr/local/bin/gallery-daily
+sudo systemctl daemon-reload && sudo systemctl enable --now gallery-daily.timer
+systemctl list-timers gallery-daily.timer
+sudo systemctl start gallery-daily.service          # a first run now
 ```
 
 The galleries’ language: the interface follows each visitor’s language, while a

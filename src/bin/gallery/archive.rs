@@ -133,7 +133,7 @@ pub(crate) fn run(mut cli: ArchiveArgs) -> Result<ExitCode> {
     drop(sink);
     let report = result?;
     if let Some(next) = &report.next_page {
-        eprintln!("yandex: next results page to open and save in your browser:\n  {next}");
+        eprintln!("gallery: next results page to open and save in your browser:\n  {next}");
     }
     if cli.json || !io::stdout().is_terminal() {
         println!("{}", serde_json::to_string_pretty(&report)?);
@@ -157,7 +157,7 @@ pub(crate) fn run(mut cli: ArchiveArgs) -> Result<ExitCode> {
 /// What to do after a failed archive run: the saved-page route.
 pub(crate) fn challenge_hint() -> &'static str {
     "In the browser, use Save Page As (HTML only) on the results, then run:\n  \
-     yandex '<results URL from the browser>' --from-html results.html --progress --offline\n\
+     gallery '<results URL from the browser>' --from-html results.html --progress --offline\n\
      Keep the same --output and --config options, if you used them. For similar\n\
      images, add --similar-to with the image ID (for a picture from your\n\
      computer, the ID printed when it was added)."
