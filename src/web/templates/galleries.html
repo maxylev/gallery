@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<section class="page">
+  <h1>{{ heading }}</h1>
+  <p class="lead">{{ description }}</p>
+  {% for section in sections %}{% if section.galleries %}
+  <section class="rank" aria-labelledby="rank-{{ section.key }}">
+    <div class="rank-head"><h2 id="rank-{{ section.key }}">{{ section.title }}</h2><a href="{{ section.more }}">{{ t("galleries.see_all") }}</a></div>
+    <div class="cards">{% for g in section.galleries %}{% include "partials/card.html" %}{% endfor %}</div>
+  </section>
+  {% endif %}{% endfor %}
+  {% if images %}
+  <section class="rank" aria-labelledby="rank-images">
+    <div class="rank-head"><h2 id="rank-images">{{ images_title }}</h2><a href="{{ images_more }}">{{ t("galleries.see_all") }}</a></div>
+    <ul class="grid grid-captions">{% set captions = true %}{% for item in images %}{% include "partials/tile.html" %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if tags %}
+  <section class="rank" aria-labelledby="rank-tags">
+    <div class="rank-head"><h2 id="rank-tags">{{ tags_title }}</h2><a href="{{ tags_more }}">{{ t("galleries.see_all") }}</a></div>
+    <ul class="chips chips-large">{% for tag in tags %}{% include "partials/chip.html" %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+  <p class="rank-more"><a href="{{ largest_more }}">{{ largest_title }}</a></p>
+  {% if not sections[0].galleries %}<p class="empty">{{ t("galleries.empty") }}</p>{% endif %}
+</section>
+{% endblock %}

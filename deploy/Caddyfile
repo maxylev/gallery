@@ -1,0 +1,68 @@
+# Caddy in front of yandex on a single server.
+#
+#   sudo cp Caddyfile /etc/caddy/Caddyfile      # change the domain first
+#   sudo systemctl reload caddy
+#
+# Caddy obtains and renews the HTTPS certificate by itself. Ports 80 and 443
+# must be reachable from the internet and the domain must point at this server.
+# Replace images.example.com with your domain, and set the same address as
+# site.base_url in the yandex configuration (https://images.example.com).
+
+images.example.com {
+	# Serve both the bare domain and, optionally, a www redirect:
+	#   www.images.example.com {
+	#       redir https://images.example.com{uri} permanent
+	#   }
+
+	# Compress what yandex did not already compress (it answers gzip and br
+	# itself when the client accepts them, and Caddy leaves those alone).
+	encode zstd gzip
+
+	# The largest request the app accepts is a search-by-image upload or a
+	# saved results page: archive.max_image_mib + 1 MiB (65 MiB by default),
+	# at least 17 MiB. Keep this at or above that. The app enforces its own,
+	# smaller limits on every other route (JSON bodies: 64 KiB).
+	request_body {
+		max_size 65MiB
+	}
+
+	# Do not add security headers that the app already sets (Content-Security-
+	# Policy, X-Content-Type-Options, Referrer-Policy, Permissions-Policy,
+	# Cross-Origin-Opener-Policy, and Strict-Transport-Security for an https
+	# base_url): a second copy would conflict with them. Only hide the server.
+	header {
+		-Server
+	}
+
+	# Static files, media, thumbnails, and public pages carry their own
+	# Cache-Control and ETag headers. Do not override them here.
+	#
+	# Caddy sends X-Forwarded-For with the real client address (it replaces any
+	# value the client sent), which yandex believes only because Caddy's
+	# address is listed in server.trusted_proxies (127.0.0.1/32 and ::1/128 for
+	# this setup).
+	reverse_proxy 127.0.0.1:8787 {
+		# Take the app out of rotation quickly when it restarts.
+		health_uri /healthz
+		health_interval 15s
+		# Pass the original Host header (the default): yandex checks it
+		# against the host of site.base_url.
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 120s
+		}
+	}
+
+	# Rate limiting: yandex limits every client address itself (see
+	# server.rate_limit). Caddy needs a plugin (such as mholt/caddy-ratelimit)
+	# for more; that is optional.
+
+	log {
+		output file /var/log/caddy/yandex-access.log {
+			roll_size 50MiB
+			roll_keep 10
+			roll_keep_for 720h
+		}
+		format json
+	}
+}

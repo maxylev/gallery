@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<article class="gallery" data-viewer data-prefix="{{ p }}" data-api="{{ api_base }}" data-gallery="{{ gallery.path }}">
+  <header class="page-head">
+    <h1>{{ gallery.title }}</h1>
+    {% if gallery.description %}<p class="lead">{{ gallery.description }}</p>{% endif %}
+    {% if gallery.tags %}<ul class="chips">{% for tag in gallery.tags %}{% include "partials/chip.html" %}{% endfor %}</ul>{% endif %}
+    <p class="meta"><span>{{ t("gallery.images", count=gallery.image_count) }}</span><span>{{ t("gallery.views", count=gallery.view_count) }}</span><span><time datetime="{{ gallery.updated }}">{{ t("gallery.updated", date=gallery.updated) }}</time></span></p>
+  </header>
+  {% block gallery_tools %}{% if staff %}<div class="staff-tools" data-staff-gallery></div>{% endif %}{% endblock %}
+  {% if items %}
+  <ul class="grid" aria-label="{{ t('gallery.list') }}">{% set eager_rows = first_row %}{% for item in items %}{% include "partials/tile.html" %}{% endfor %}</ul>
+  {% include "partials/pager.html" %}
+  {% else %}<p class="empty">{{ t("gallery.empty") }}</p>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,382 @@
+# हिन्दी
+
+[meta]
+title_with_site = "{title} – {site}"
+title_page = "{title} – पृष्ठ {page} – {site}"
+home_description = "वेब से जुटाई गई चित्र गैलरियाँ खोजें और देखें।"
+gallery_fallback = "“{title}” गैलरी के चित्र देखें, जिसमें {count} तस्वीरें हैं।"
+image_fallback = "{title}: {site} पर “{gallery}” गैलरी का एक चित्र।"
+page_n = "पृष्ठ {page}"
+
+[nav]
+skip = "मुख्य सामग्री पर जाएँ"
+home = "मुखपृष्ठ"
+galleries = "गैलरियाँ"
+images = "चित्र"
+tags = "टैग"
+main = "मुख्य नेविगेशन"
+footer = "पृष्ठ का निचला भाग"
+
+[lang]
+label = "भाषा"
+switch = "भाषा बदलें"
+
+[theme]
+toggle = "हल्की और गहरी थीम के बीच बदलें"
+
+[home]
+search_label = "गैलरियाँ खोजें"
+search_placeholder = "गैलरियाँ और टैग खोजें"
+search_button = "खोजें"
+links = "ब्राउज़ करें"
+
+[suggest]
+galleries = "गैलरियाँ"
+tags = "टैग"
+none = "कोई सुझाव नहीं"
+count = { one = "{count} सुझाव", other = "{count} सुझाव" }
+
+[search]
+title = "खोज: {query}"
+title_empty = "खोज"
+heading = "“{query}” के परिणाम"
+heading_empty = "खोज"
+summary = { one = "{count} गैलरी मिली", other = "{count} गैलरियाँ मिलीं" }
+prompt = "गैलरियाँ खोजने के लिए कोई शब्द या वाक्यांश लिखें।"
+no_results = "“{query}” के लिए कुछ नहीं मिला।"
+no_results_hint = "वर्तनी जाँचें, कम या अधिक सामान्य शब्द आज़माएँ, या कुछ फ़िल्टर हटाएँ।"
+filters = "फ़िल्टर"
+sort = "क्रम"
+tag = "टैग"
+tag_any = "कोई भी टैग"
+min_images = "न्यूनतम चित्र"
+since = "जोड़ने का समय"
+apply = "लागू करें"
+reset = "फ़िल्टर हटाएँ"
+results = "खोज परिणाम"
+
+[sort]
+relevance = "प्रासंगिकता"
+new = "सबसे नई"
+popular = "सबसे ज़्यादा देखी गई"
+trending = "ट्रेंडिंग"
+updated = "हाल में अपडेट की गई"
+largest = "सबसे ज़्यादा चित्र"
+
+[since]
+any = "किसी भी समय"
+day = "पिछले 24 घंटे"
+week = "पिछला सप्ताह"
+month = "पिछला महीना"
+year = "पिछला वर्ष"
+
+[galleries]
+title = "गैलरियाँ"
+description = "सबसे नई, सबसे ज़्यादा देखी गई और ट्रेंडिंग चित्र गैलरियाँ देखें।"
+newest = "नई गैलरियाँ"
+popular = "सबसे ज़्यादा देखी गई गैलरियाँ"
+trending = "इस सप्ताह ट्रेंडिंग"
+images = "सबसे ज़्यादा देखे गए चित्र"
+tags = "लोकप्रिय टैग"
+updated = "हाल में अपडेट की गई"
+largest = "सबसे ज़्यादा चित्रों वाली गैलरियाँ"
+see_all = "सभी देखें"
+empty = "अभी कोई गैलरी नहीं है।"
+
+[images]
+title = "चित्र"
+description = "सभी गैलरियों के सबसे ज़्यादा देखे गए और सबसे नए चित्र।"
+popular = "सबसे ज़्यादा देखे गए चित्र"
+new = "सबसे नए चित्र"
+empty = "अभी कोई चित्र नहीं है।"
+
+[tags]
+title = "टैग"
+description = "विषय के अनुसार गैलरियाँ देखें।"
+heading = "टैग: {tag}"
+tag_title = "{tag} की गैलरियाँ"
+tag_description = "“{tag}” टैग वाली चित्र गैलरियाँ।"
+galleries = { one = "{count} गैलरी", other = "{count} गैलरियाँ" }
+empty = "अभी कोई टैग नहीं है।"
+none_here = "इस टैग वाली कोई गैलरी नहीं है।"
+
+[card]
+images = { one = "{count} चित्र", other = "{count} चित्र" }
+views = { one = "{count} बार देखा गया", other = "{count} बार देखा गया" }
+updated = "{date} को अपडेट की गई"
+cover = "“{title}” गैलरी का कवर"
+
+[gallery]
+images = { one = "{count} चित्र", other = "{count} चित्र" }
+views = { one = "{count} बार देखा गया", other = "{count} बार देखा गया" }
+updated = "{date} को अपडेट की गई"
+created = "{date} को बनाई गई"
+empty = "इस गैलरी में अभी कोई चित्र नहीं है।"
+list = "इस गैलरी के चित्र"
+tags = "टैग"
+image_n = "{title} क्र. {n}"
+open = "चित्र खोलें"
+
+[image]
+dimensions = "आकार"
+format = "प्रारूप"
+file_size = "फ़ाइल का आकार"
+source = "स्रोत"
+source_page = "स्रोत पृष्ठ"
+source_hint = "वह वेबसाइट खुलेगी जहाँ यह चित्र मिला था।"
+from_page = "पृष्ठ से"
+download = "मूल चित्र डाउनलोड करें"
+prev = "पिछला चित्र"
+next = "अगला चित्र"
+position = "{total} में से चित्र {n}"
+similar = "मिलते-जुलते चित्र"
+gallery = "गैलरी"
+tags = "टैग"
+alt_fallback = "{title}, चित्र {n}"
+pixels = "{width} × {height} पिक्सेल"
+
+[crumbs]
+label = "ब्रेडक्रम्ब"
+
+[pager]
+label = "पृष्ठ संख्या"
+prev = "पिछला"
+next = "अगला"
+page = "पृष्ठ {page}"
+current = "पृष्ठ {page}, वर्तमान पृष्ठ"
+
+[viewer]
+close = "बंद करें"
+prev = "पिछला चित्र"
+next = "अगला चित्र"
+loading = "लोड हो रहा है…"
+error = "चित्र लोड नहीं हो सका।"
+open_page = "चित्र का पृष्ठ खोलें"
+
+[footer]
+copyright = "© {year} {site}"
+notice = "Yandex से कोई संबद्धता नहीं है।"
+
+[error]
+home = "मुखपृष्ठ पर लौटें"
+retry = "{seconds} सेकंड बाद फिर कोशिश करें।"
+
+[error.e400]
+title = "गलत अनुरोध"
+text = "अनुरोध समझा नहीं जा सका।"
+
+[error.e404]
+title = "पृष्ठ नहीं मिला"
+text = "इस पते पर कुछ नहीं है। हो सकता है इसे हटा दिया गया हो, छिपा दिया गया हो या दूसरी जगह ले जाया गया हो।"
+
+[error.e410]
+title = "पृष्ठ हटा दिया गया"
+text = "यह पृष्ठ हमेशा के लिए हटा दिया गया है।"
+
+[error.e421]
+title = "गलत पता"
+text = "यह सर्वर आपके इस्तेमाल किए गए पते के लिए जवाब नहीं देता।"
+
+[error.e429]
+title = "बहुत ज़्यादा अनुरोध"
+text = "आप बहुत तेज़ी से अनुरोध भेज रहे हैं। कृपया थोड़ा रुकें और फिर कोशिश करें।"
+
+[error.e500]
+title = "कुछ गड़बड़ हो गई"
+text = "सर्वर अनुरोध पूरा नहीं कर सका। कृपया बाद में फिर कोशिश करें।"
+
+# Staff tools (sign-in, toolbar, dashboard, editing scripts).
+
+[staff.login]
+title = "स्टाफ साइन-इन"
+username = "नाम"
+password = "पासवर्ड"
+submit = "साइन इन करें"
+failed = "नाम या पासवर्ड गलत है।"
+throttled = "बहुत अधिक प्रयास। कुछ देर रुककर फिर कोशिश करें।"
+error = "साइन-इन विफल रहा। बाद में फिर कोशिश करें।"
+
+[staff.bar]
+label = "स्टाफ टूल"
+signed_in = "{name} के रूप में साइन इन"
+role_admin = "एडमिन"
+role_moderator = "मॉडरेटर"
+local = "स्थानीय पहुँच"
+dashboard = "डैशबोर्ड"
+new = "नई गैलरी"
+search_image = "चित्र से खोजें"
+jobs = "कार्य"
+logout = "लॉग आउट"
+
+[staff.action]
+create = "गैलरी बनाना"
+collect = "चित्र एकत्र करना"
+upload = "चित्र से खोज"
+edit = "संपादन"
+move = "स्थानांतरण और समीक्षा"
+delete = "हटाना"
+export = "निर्यात"
+jobs = "कार्य"
+
+[staff.msg]
+user_added = "उपयोगकर्ता जोड़ा गया।"
+user_saved = "उपयोगकर्ता सहेजा गया।"
+password_reset = "पासवर्ड बदला गया। उपयोगकर्ता के सत्र समाप्त हो गए।"
+token_revoked = "टोकन रद्द किया गया।"
+token_created = "टोकन बनाया गया।"
+
+[staff.err]
+invalid = "कुछ मान मान्य नहीं हैं।"
+self = "आप अपना खाता अक्षम या डिमोट नहीं कर सकते।"
+exists = "इस नाम का उपयोगकर्ता पहले से मौजूद है।"
+not_found = "नहीं मिला।"
+password = "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।"
+csrf = "फ़ॉर्म की समय सीमा समाप्त हो गई। पेज रीलोड करके फिर कोशिश करें।"
+
+[staff.dash]
+title = "डैशबोर्ड"
+jobs = "कार्य"
+jobs_empty = "अभी कोई कार्य नहीं।"
+totals = "कुल"
+galleries = "गैलरियाँ"
+hidden = "छिपी गैलरियाँ"
+images = "सार्वजनिक चित्र"
+review = "समीक्षा में"
+users = "उपयोगकर्ता"
+ai = "AI पाठ"
+ai_off = "AI संवर्धन बंद है।"
+ai_model = "मॉडल: {model}"
+ai_auto = "नए चित्रों के लिए स्वचालित"
+ai_none = "कतार में नहीं"
+ai_pending = "प्रतीक्षा में"
+ai_done = "पूर्ण"
+ai_failed = "विफल"
+ai_skipped = "छोड़े गए"
+proxies = "प्रॉक्सी पूल"
+proxies_empty = "कोई प्रॉक्सी कॉन्फ़िगर नहीं है; अनुरोध सीधे जाते हैं।"
+proxy = "प्रॉक्सी"
+requests = "अनुरोध"
+failures = "विफलताएँ"
+in_flight = "सक्रिय"
+state = "स्थिति"
+healthy = "स्वस्थ"
+resting = "विश्राम में"
+tokens = "API टोकन"
+tokens_empty = "अभी कोई टोकन नहीं।"
+token_once = "इस टोकन को अभी कॉपी करें। यह केवल एक बार दिखाया जाता है।"
+token_name = "नाम"
+token_user = "उपयोगकर्ता"
+token_created = "बनाया गया"
+token_used = "अंतिम उपयोग"
+token_expires = "समाप्ति"
+token_days = "वैधता (दिन, वैकल्पिक)"
+create_token = "टोकन बनाएँ"
+revoke = "रद्द करें"
+add_user = "उपयोगकर्ता जोड़ें"
+role = "भूमिका"
+actions = "अनुमत क्रियाएँ"
+scope = "गैलरियाँ"
+scope_own = "केवल अपनी"
+scope_all = "सभी"
+scope_only = "केवल सूचीबद्ध"
+slugs = "सूचीबद्ध गैलरियाँ (प्रति पंक्ति एक स्लग)"
+after = "इस तारीख या बाद जोड़े गए चित्र"
+before = "इस तारीख से पहले जोड़े गए चित्र"
+max_jobs = "प्रति दिन कार्य (खाली: असीमित)"
+disabled = "अक्षम"
+save = "सहेजें"
+new_password = "नया पासवर्ड"
+reset_password = "पासवर्ड बदलें"
+
+[staff.js]
+network_error = "सर्वर तक नहीं पहुँचा जा सका।"
+failed = "कार्रवाई विफल रही।"
+cancel = "रद्द करें"
+ok = "ठीक है"
+save = "सहेजें"
+saved = "सहेजा गया।"
+edit = "संपादित करें"
+delete = "हटाएँ"
+deleted = "हटाया गया।"
+moved = "स्थानांतरित किया गया।"
+move = "यहाँ स्थानांतरित करें…"
+move_title = "{count} चित्र दूसरी गैलरी में ले जाएँ"
+move_hint = "लक्ष्य गैलरी का पता या स्लग दर्ज करें।"
+target_gallery = "लक्ष्य गैलरी"
+target_required = "लक्ष्य गैलरी बताएँ।"
+make_visible = "दृश्यमान करें"
+send_to_review = "समीक्षा में भेजें"
+visible = "दृश्यमान"
+in_review = "समीक्षा में"
+visibility = "दृश्यता"
+all = "सभी"
+filter = "चित्र फ़िल्टर करें"
+select = "चित्र चुनें"
+done_selecting = "चयन पूर्ण"
+select_image = "यह चित्र चुनें"
+selected = "{count} चयनित"
+clear = "चयन हटाएँ"
+set_cover = "कवर बनाएँ"
+delete_image_confirm = "इस चित्र को हमेशा के लिए हटाएँ?"
+delete_images_confirm = "{count} चित्र हमेशा के लिए हटाएँ?"
+delete_gallery = "गैलरी हटाएँ"
+delete_gallery_confirm = "गैलरी “{title}” और उसके सभी चित्र हमेशा के लिए हटाएँ?"
+title = "शीर्षक"
+title_optional = "शीर्षक (वैकल्पिक)"
+description = "विवरण"
+alt = "वैकल्पिक पाठ"
+slug = "पता (स्लग)"
+tags = "टैग, अल्पविराम से अलग"
+tags_optional = "टैग, अल्पविराम से अलग (वैकल्पिक)"
+status = "स्थिति"
+status_public = "सार्वजनिक"
+status_hidden = "छिपी"
+new_gallery = "नई गैलरी"
+new_gallery_hint = "खोज पाठ या Yandex Images का पता दर्ज करें। चित्र पृष्ठभूमि में एकत्र किए जाते हैं।"
+query = "खोज पाठ या Yandex Images का पता"
+query_again = "दूसरा खोज पाठ या पता (वैकल्पिक)"
+query_required = "खोज पाठ या पता दर्ज करें।"
+pages = "परिणाम पृष्ठ"
+limit = "अधिकतम चित्र"
+bad_number = "{name} {min} से {max} के बीच पूर्ण संख्या होनी चाहिए।"
+start = "शुरू करें"
+job_started = "शुरू हुआ। प्रगति टूलबार में दिखती है।"
+collect_more = "और एकत्र करें"
+collect_more_hint = "जब तक आप दूसरा न दें, गैलरी की अपनी खोज दोहराई जाती है। पहले से सहेजे चित्र छोड़ दिए जाते हैं।"
+find_similar = "समान खोजें"
+find_similar_hint = "इस जैसे चित्र खोजकर गैलरी में जोड़ता है।"
+enrich = "AI पाठ लिखें"
+download_json = "JSON डाउनलोड करें"
+search_image = "चित्र से खोजें"
+search_image_new = "समान चित्र खोजने के लिए एक चित्र अपलोड करें। वे नई गैलरी में जाएँगे।"
+search_image_into = "समान चित्र खोजने के लिए एक चित्र अपलोड करें। वे इस गैलरी में जुड़ेंगे।"
+drop_hint = "चित्र छोड़ें, चिपकाएँ ({key}) या चुनने के लिए क्लिक करें"
+picture_url = "या चित्र का वेब पता"
+upload_search = "अपलोड करें और खोजें"
+picture_required = "चित्र चुनें या उसका वेब पता दर्ज करें।"
+picture_type = "JPEG, PNG, GIF, WebP या BMP चित्र चुनें।"
+picture_large = "चित्र {size} से बड़ा है।"
+clipboard_empty = "क्लिपबोर्ड में चित्र नहीं है। चित्र या उसका वेब पता कॉपी करके फिर चिपकाएँ।"
+jobs_running = "कार्य: {count}"
+captcha_waiting = "सत्यापन आवश्यक ({count})"
+captcha_hint = "Yandex जाँच माँग रहा है। इसे खोलें, हल करें, फिर जारी रखें दबाएँ।"
+open_captcha = "जाँच खोलें"
+continue = "जारी रखें"
+stop = "रोकें"
+retry = "फिर कोशिश करें"
+job_page = "पृष्ठ {page}/{max}"
+job_saved = "{n} सहेजे"
+job_review = "{n} समीक्षा हेतु"
+job_duplicates = "{n} डुप्लिकेट"
+job_linked = "{n} पहले से ज्ञात"
+job_enriched = "{total} में से {done} चित्र"
+kind_search = "खोज"
+kind_similar = "समान चित्र"
+kind_upload = "चित्र से खोज"
+kind_enrich = "AI पाठ"
+state_queued = "कतार में"
+state_running = "चल रहा है"
+state_verifying = "जाँच की प्रतीक्षा"
+state_done = "पूर्ण"
+state_failed = "विफल"
+state_cancelled = "रोका गया"

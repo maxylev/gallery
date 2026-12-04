@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block header %}{% endblock %}
+{% block content %}
+<section class="page staff-dash" data-staff-dashboard>
+  <h1>{{ title }}</h1>
+  {% if msg %}<p class="form-ok" role="status">{{ msg }}</p>{% endif %}
+  {% if err %}<p class="form-error" role="alert">{{ err }}</p>{% endif %}
+  {% if new_token %}
+  <div class="staff-secret" role="status">
+    <p>{{ t("staff.dash.token_once") }}</p>
+    <p><code>{{ new_token }}</code></p>
+  </div>
+  {% endif %}
+
+  {% if can_jobs %}
+  <section class="staff-panel" aria-labelledby="dash-jobs">
+    <h2 id="dash-jobs">{{ t("staff.dash.jobs") }}</h2>
+    <ul class="staff-joblist" data-staff-joblist></ul>
+    <p class="muted" data-staff-jobs-empty hidden>{{ t("staff.dash.jobs_empty") }}</p>
+  </section>
+  {% endif %}
+
+  {% if stats %}
+  <section class="staff-panel" aria-labelledby="dash-totals">
+    <h2 id="dash-totals">{{ t("staff.dash.totals") }}</h2>
+    <dl class="staff-stats">
+      <div><dt>{{ t("staff.dash.galleries") }}</dt><dd>{{ num(stats.totals.galleries) }}</dd></div>
+      <div><dt>{{ t("staff.dash.hidden") }}</dt><dd>{{ num(stats.totals.hidden_galleries) }}</dd></div>
+      <div><dt>{{ t("staff.dash.images") }}</dt><dd>{{ num(stats.totals.images) }}</dd></div>
+      <div><dt>{{ t("staff.dash.review") }}</dt><dd>{{ num(stats.totals.review) }}</dd></div>
+      <div><dt>{{ t("staff.dash.users") }}</dt><dd>{{ num(stats.totals.users) }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="staff-panel" aria-labelledby="dash-ai">
+    <h2 id="dash-ai">{{ t("staff.dash.ai") }}</h2>
+    {% if stats.enrich.enabled %}
+    <p class="muted">{{ t("staff.dash.ai_model", model=stats.enrich.model) }}{% if stats.enrich.auto %} · {{ t("staff.dash.ai_auto") }}{% endif %}</p>
+    {% else %}<p class="muted">{{ t("staff.dash.ai_off") }}</p>{% endif %}
+    <dl class="staff-stats">
+      <div><dt>{{ t("staff.dash.ai_none") }}</dt><dd>{{ num(stats.ai.none) }}</dd></div>
+      <div><dt>{{ t("staff.dash.ai_pending") }}</dt><dd>{{ num(stats.ai.pending) }}</dd></div>
+      <div><dt>{{ t("staff.dash.ai_done") }}</dt><dd>{{ num(stats.ai.done) }}</dd></div>
+      <div><dt>{{ t("staff.dash.ai_failed") }}</dt><dd>{{ num(stats.ai.failed) }}</dd></div>
+      <div><dt>{{ t("staff.dash.ai_skipped") }}</dt><dd>{{ num(stats.ai.skipped) }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="staff-panel" aria-labelledby="dash-proxies">
+    <h2 id="dash-proxies">{{ t("staff.dash.proxies") }}</h2>
+    {% if stats.proxies %}
+    <div class="staff-table-wrap"><table class="staff-table">
+      <thead><tr><th>{{ t("staff.dash.proxy") }}</th><th>{{ t("staff.dash.requests") }}</th><th>{{ t("staff.dash.failures") }}</th><th>{{ t("staff.dash.in_flight") }}</th><th>{{ t("staff.dash.state") }}</th></tr></thead>
+      <tbody>{% for proxy in stats.proxies %}
+        <tr><td>{{ proxy.name }}</td><td>{{ num(proxy.requests) }}</td><td>{{ num(proxy.failures) }}</td><td>{{ proxy.in_flight }}</td><td>{% if proxy.cooling_until %}{{ t("staff.dash.resting") }}{% else %}{{ t("staff.dash.healthy") }}{% endif %}{% if proxy.last_failure %} · {{ proxy.last_failure }}{% endif %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">{{ t("staff.dash.proxies_empty") }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if is_admin %}
+  <section class="staff-panel" aria-labelledby="dash-users">
+    <h2 id="dash-users">{{ t("staff.dash.users") }}</h2>
+    {% for user in users %}
+    <details class="staff-user">
+      <summary><strong>{{ user.name }}</strong> <span class="muted">{% if user.role == "admin" %}{{ t("staff.bar.role_admin") }}{% else %}{{ t("staff.bar.role_moderator") }}{% endif %}{% if user.disabled %} · {{ t("staff.dash.disabled") }}{% endif %}</span></summary>
+      <form method="post" action="{{ admin }}/users/{{ user.id }}" class="staff-form">
+        <input type="hidden" name="csrf" value="{{ staff.csrf }}">
+        {% include "admin/policy_fields.html" %}
+        <label class="check"><input type="checkbox" name="disabled" value="1"{% if user.disabled %} checked{% endif %}> {{ t("staff.dash.disabled") }}</label>
+        <button type="submit" class="button">{{ t("staff.dash.save") }}</button>
+      </form>
+      <form method="post" action="{{ admin }}/users/{{ user.id }}/password" class="staff-form">
+        <input type="hidden" name="csrf" value="{{ staff.csrf }}">
+        <label class="field"><span>{{ t("staff.dash.new_password") }}</span><input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="512" required></label>
+        <button type="submit" class="button">{{ t("staff.dash.reset_password") }}</button>
+      </form>
+    </details>
+    {% endfor %}
+    <details class="staff-user" open>
+      <summary><strong>{{ t("staff.dash.add_user") }}</strong></summary>
+      <form method="post" action="{{ admin }}/users" class="staff-form">
+        <input type="hidden" name="csrf" value="{{ staff.csrf }}">
+        <label class="field"><span>{{ t("staff.login.username") }}</span><input type="text" name="name" maxlength="64" autocomplete="off" required></label>
+        <label class="field"><span>{{ t("staff.login.password") }}</span><input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="512" required></label>
+        {% set user = {"role": "moderator", "scope": "own", "actions": ["create", "collect", "upload", "edit", "move", "export", "jobs"]} %}
+        {% include "admin/policy_fields.html" %}
+        <button type="submit" class="button">{{ t("staff.dash.add_user") }}</button>
+      </form>
+    </details>
+  </section>
+
+  <section class="staff-panel" aria-labelledby="dash-tokens">
+    <h2 id="dash-tokens">{{ t("staff.dash.tokens") }}</h2>
+    {% if tokens %}
+    <div class="staff-table-wrap"><table class="staff-table">
+      <thead><tr><th>{{ t("staff.dash.token_name") }}</th><th>{{ t("staff.dash.token_user") }}</th><th>{{ t("staff.dash.token_created") }}</th><th>{{ t("staff.dash.token_used") }}</th><th>{{ t("staff.dash.token_expires") }}</th><th></th></tr></thead>
+      <tbody>{% for token in tokens %}
+        <tr><td>{{ token.name }}</td><td>{{ token.user }}</td><td>{{ token.created }}</td><td>{{ token.last_used or "–" }}</td><td>{{ token.expires or "–" }}</td>
+          <td><form method="post" action="{{ admin }}/tokens/{{ token.id }}/revoke"><input type="hidden" name="csrf" value="{{ staff.csrf }}"><button type="submit" class="staff-button">{{ t("staff.dash.revoke") }}</button></form></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="muted">{{ t("staff.dash.tokens_empty") }}</p>{% endif %}
+    <form method="post" action="{{ admin }}/tokens" class="staff-form">
+      <input type="hidden" name="csrf" value="{{ staff.csrf }}">
+      <label class="field"><span>{{ t("staff.dash.token_user") }}</span>
+        <select name="user">{% for user in users %}{% if not user.disabled %}<option value="{{ user.id }}"{% if user.id == self_id %} selected{% endif %}>{{ user.name }}</option>{% endif %}{% endfor %}</select></label>
+      <label class="field"><span>{{ t("staff.dash.token_name") }}</span><input type="text" name="name" maxlength="64" autocomplete="off"></label>
+      <label class="field"><span>{{ t("staff.dash.token_days") }}</span><input type="number" name="days" min="1" max="3650" inputmode="numeric"></label>
+      <button type="submit" class="button">{{ t("staff.dash.create_token") }}</button>
+    </form>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include "partials/seo.html" %}
+<link rel="icon" href="{{ icon }}">
+<link rel="manifest" href="/manifest.webmanifest">
+{% for href in css %}<link rel="stylesheet" href="{{ href }}">
+{% endfor %}{% if staff %}<link rel="stylesheet" href="{{ staff.css }}">
+{% endif %}<script src="{{ theme_js }}"></script>
+{% block head_extra %}{% endblock %}
+{% if head_html %}{{ head_html|safe }}{% endif %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-prefix="{{ p }}" data-l-galleries="{{ t('suggest.galleries') }}" data-l-tags="{{ t('suggest.tags') }}" data-l-close="{{ t('viewer.close') }}" data-l-prev="{{ t('viewer.prev') }}" data-l-next="{{ t('viewer.next') }}" data-l-loading="{{ t('viewer.loading') }}" data-l-error="{{ t('viewer.error') }}"{% if view %} data-view="{{ view }}"{% endif %}>
+<a class="skip" href="#main">{{ t("nav.skip") }}</a>
+{# The staff toolbar. `staff` is null for visitors, so cached public pages never contain it. #}
+{% block staff_bar %}{% if staff %}{% include "partials/staff_bar.html" %}{% endif %}{% endblock %}
+{% block header %}{% include "partials/header.html" %}{% endblock %}
+<main id="main" class="main">
+{% block content %}{% endblock %}
+</main>
+{# Slot for staff edit controls below the content. #}
+{% block staff_tools %}{% endblock %}
+{% block footer %}{% include "partials/footer.html" %}{% endblock %}
+<script type="module" src="{{ app_js }}"></script>
+{% if staff %}<script type="application/json" id="staff-data">{{ staff.json|safe }}</script>
+<script type="module" src="{{ staff.js }}"></script>
+{% endif %}
+</body>
+</html>

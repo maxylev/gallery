@@ -1,0 +1,9 @@
+<div class="staff-bar" role="region" aria-label="{{ t('staff.bar.label') }}">
+  <span class="staff-who">{{ t("staff.bar.signed_in", name=staff.name) }} <span class="staff-role">{% if staff.admin_role %}{{ t("staff.bar.role_admin") }}{% else %}{{ t("staff.bar.role_moderator") }}{% endif %}{% if staff.local %} · {{ t("staff.bar.local") }}{% endif %}</span></span>
+  <span class="staff-spacer"></span>
+  {% if staff.can.create %}<button type="button" class="staff-button" data-staff-new>{{ t("staff.bar.new") }}</button>{% endif %}
+  {% if staff.can.upload %}<button type="button" class="staff-button" data-staff-upload>{{ t("staff.bar.search_image") }}</button>{% endif %}
+  {% if staff.can.jobs %}<a class="staff-button staff-jobs" href="{{ staff.dashboard }}" data-staff-jobs hidden>{{ t("staff.bar.jobs") }}</a>{% endif %}
+  <a class="staff-button" href="{{ staff.dashboard }}">{{ t("staff.bar.dashboard") }}</a>
+  {% if not staff.local %}<form class="staff-logout" method="post" action="{{ staff.logout }}"><input type="hidden" name="csrf" value="{{ staff.csrf }}"><button type="submit" class="staff-button">{{ t("staff.bar.logout") }}</button></form>{% endif %}
+</div>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<section class="page">
+  <h1>{{ heading }}</h1>
+  <p><a href="{{ other_href }}">{{ other_title }}</a></p>
+  {% if items %}
+  <ul class="grid grid-captions">{% set captions = true %}{% for item in items %}{% include "partials/tile.html" %}{% endfor %}</ul>
+  {% include "partials/pager.html" %}
+  {% else %}<p class="empty">{{ t("images.empty") }}</p>{% endif %}
+</section>
+{% endblock %}

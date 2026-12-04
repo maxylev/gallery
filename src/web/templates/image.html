@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<article class="image-page" data-image-page>
+  <header class="page-head">
+    <h1>{{ item.title }}</h1>
+    <p class="meta"><a href="{{ p }}{{ gallery.path }}">{{ gallery.title }}</a><span>{{ t("image.position", n=index, total=total) }}</span></p>
+  </header>
+  <figure class="hero-image">
+    {% if item.animated %}<img src="{{ item.original.path }}" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.alt }}" fetchpriority="high" decoding="async">{% else %}<img src="{{ item.original.path }}" srcset="{{ item.srcset }}" sizes="(min-width: 1000px) 960px, 100vw" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.alt }}" fetchpriority="high" decoding="async">{% endif %}
+  </figure>
+  <nav class="neighbors" aria-label="{{ t('gallery.list') }}">
+    {% if prev %}<a rel="prev" class="neighbor neighbor-prev" href="{{ p }}{{ prev.path }}">{{ t("image.prev") }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a rel="next" class="neighbor neighbor-next" href="{{ p }}{{ next.path }}">{{ t("image.next") }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+  <div class="details">
+    {% if has_real_description %}<p class="lead">{{ item.description }}</p>{% endif %}
+    {% if item.tags %}<section aria-label="{{ t('image.tags') }}"><ul class="chips">{% for tag in item.tags %}{% include "partials/chip.html" %}{% endfor %}</ul></section>{% endif %}
+    <dl class="facts">
+      <div><dt>{{ t("image.dimensions") }}</dt><dd>{{ t("image.pixels", width=item.width, height=item.height) }}</dd></div>
+      <div><dt>{{ t("image.format") }}</dt><dd>{{ item.format }}</dd></div>
+      <div><dt>{{ t("image.file_size") }}</dt><dd>{{ item.size }}</dd></div>
+      <div><dt>{{ t("image.gallery") }}</dt><dd><a href="{{ p }}{{ gallery.path }}">{{ gallery.title }}</a></dd></div>
+    </dl>
+    {% if item.source %}
+    <section class="source" aria-labelledby="source-title">
+      <h2 id="source-title">{{ t("image.source") }}</h2>
+      {% if item.source.title %}<p class="source-title">{{ item.source.title }}</p>{% endif %}
+      {% if item.source.snippet %}<blockquote class="source-snippet"><p>{{ item.source.snippet }}</p></blockquote>{% endif %}
+      <p><a href="{{ item.source.url }}" rel="nofollow noopener ugc" target="_blank">{{ t("image.source_page") }}{% if item.source.domain %} – {{ item.source.domain }}{% endif %}</a></p>
+    </section>
+    {% endif %}
+    <p><a class="button" href="{{ item.original.path }}" download>{{ t("image.download") }}</a></p>
+  </div>
+  {% block image_tools %}{% if staff %}<div class="staff-tools" data-staff-image></div>{% endif %}{% endblock %}
+  {% if similar %}
+  <section class="rank" aria-labelledby="similar-title">
+    <h2 id="similar-title">{{ t("image.similar") }}</h2>
+    <ul class="grid">{% for item in similar %}{% include "partials/tile.html" %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

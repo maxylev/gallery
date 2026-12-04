@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data: blob:; style-src 'unsafe-inline'; script-src 'sha256-{{script_hash}}'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="{{favicon}}">
+<title>{{document_title}}</title>
+<style>{{style}}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="topbar-title">
+      <div class="topbar-heading">
+        <h1 title="{{title}}">{{title}}</h1>
+        <p id="summary" class="muted"></p>
+      </div>
+    </div>
+    <div class="topbar-tools">
+      <p id="live" class="live" hidden><span class="live-dot" aria-hidden="true"></span><span id="live-text"></span><button id="reload" type="button" class="text-button">Refresh</button></p>
+      <div class="segmented theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system" title="System theme" aria-label="System theme"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M9 20h6m-3-3.5V20"/></svg></button>
+        <button type="button" data-theme-choice="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M4.6 4.6 6 6m12 12 1.4 1.4M2.5 12h2m15 0h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+        <button type="button" data-theme-choice="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      </div>
+      <a class="icon-button" href="index.json" download title="Download index.json" aria-label="Download index.json"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></a>
+    </div>
+  </div>
+  <div id="toolbar" class="toolbar" hidden>
+    <div id="similar-filter" class="filter-chip" hidden>
+      <button id="similar-filter-open" type="button" title="Open the original image" aria-label="Open the original image"><img id="similar-filter-thumb" alt=""></button>
+      <span id="similar-filter-label"></span>
+      <button id="similar-filter-clear" type="button" title="Show all images" aria-label="Show all images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+    </div>
+    <div id="status" class="segmented" role="group" aria-label="Status"></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Filter by title, site, text or format" aria-label="Filter by title, site, text or format" autocomplete="off" spellcheck="false"></label>
+    <select id="show" aria-label="Show">
+      <option value="all">All shapes</option>
+      <option value="landscape">Landscape</option>
+      <option value="portrait">Portrait</option>
+      <option value="square">Square</option>
+      <option value="animated">Animated</option>
+      <option value="similar">Has similar images</option>
+    </select>
+    <select id="tag" aria-label="Tag" hidden>
+      <option value="">All tags</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="largest">Largest dimensions</option>
+      <option value="filesize">Largest files</option>
+      <option value="similar">Most similar images</option>
+    </select>
+    <p id="count" class="muted" role="status"></p>
+  </div>
+</header>
+<main>
+  <noscript><p class="empty">Turn on JavaScript to browse this archive. The original files are in the <code>images/</code> and <code>review/</code> folders.</p></noscript>
+  <p id="empty" class="empty" hidden></p>
+  <ul id="grid" class="grid" aria-label="Archived images"></ul>
+  <div id="more" class="more" hidden><button id="more-button" type="button" class="chip"></button></div>
+</main>
+<dialog id="viewer" aria-label="Image viewer" tabindex="-1">
+  <header class="viewer-bar">
+    <nav id="trail" class="trail" aria-label="Similar-image levels"></nav>
+    <p id="position" class="muted" aria-live="polite"></p>
+    <div class="viewer-tools">
+      <a id="source" class="icon-button" target="_blank" rel="noopener noreferrer" title="Open source page" aria-label="Open source page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg></a>
+      <button id="copy" class="icon-button" type="button" title="Copy similar-images command" aria-label="Copy similar-images command"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg></button>
+      <a id="download" class="icon-button" download title="Download original" aria-label="Download original"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg></a>
+      <button id="info" class="icon-button" type="button" title="Image information (I)" aria-label="Image information" aria-pressed="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+      <button id="close" class="icon-button" type="button" title="Close (Esc)" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="viewer-body">
+    <div class="stage">
+      <button id="prev" class="nav-button" type="button" title="Previous (←)" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+      <div id="photo-frame"><img id="photo" alt=""></div>
+      <button id="origin" class="origin" type="button" hidden><img id="origin-thumb" alt=""><span class="origin-text"><span class="muted">Similar to</span><span id="origin-label"></span></span></button>
+      <button id="next" class="nav-button" type="button" title="Next (→)" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
+    <aside id="panel" class="panel" aria-label="Image information" hidden></aside>
+  </div>
+  <footer class="viewer-foot">
+    <div class="foot-row">
+      <button id="up" class="chip" type="button" title="Back to the original image (↑)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-5 5 5-5 5 5"/></svg><span>Back</span></button>
+      <button id="down" class="chip chip-accent" type="button" title="Show similar images (↓)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg><span id="down-label"></span></button>
+      <button id="grid-similar" class="icon-button" type="button" title="Show these similar images as a grid" aria-label="Show similar images as a grid" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+      <p class="keys muted" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> browse <kbd>↓</kbd> similar <kbd>↑</kbd> back <kbd>Esc</kbd> close</p>
+    </div>
+    <div id="strip" class="strip" role="group" aria-label="Thumbnails"></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</dialog>
+<script id="archive-data" type="application/json">{{data}}</script>
+<script type="text/javascript">{{script}}</script>
+</body>
+</html>

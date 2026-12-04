@@ -1,0 +1,250 @@
+# Every key of the configuration, with its default. Optional keys that have no
+# default are commented out. Copy this file, change what you need, and pass it
+# with `yandex --config yandex.toml ...`.
+#
+# Any key can also be set by an environment variable named
+# YANDEX_<SECTION>__<KEY> (two underscores between the parts), which overrides
+# this file: YANDEX_DATA_DIR, YANDEX_SITE__BASE_URL, YANDEX_ARCHIVE__SEARCH__COLOR.
+# Other YANDEX_* variables (such as YANDEX_CONFIG) are ignored.
+# Values are read as TOML (numbers, true/false, ["lists"]); anything else is text.
+
+# The database, original pictures and thumbnails live here.
+data_dir = "data"
+
+# ---------------------------------------------------------------------------
+# Collecting images from Yandex.
+# ---------------------------------------------------------------------------
+[archive]
+# The folder written by `yandex "query"`: original images, index.json and, with
+# `offline`, a self-contained index.html gallery that opens from disk. This is
+# separate from `data_dir`, which belongs to the site (`yandex site ...`).
+output = "yandex-archive"
+# Also build the offline gallery (index.html) in `output`.
+offline = false
+# yandex.ru, yandex.com, yandex.by, yandex.kz, yandex.com.tr or yandex.co.il
+domain = "yandex.com"
+# Distinct new original URLs attempted per run.
+limit = 100
+# Result pages loaded per run.
+max_pages = 2
+# Largest original or uploaded picture, in MiB.
+max_image_mib = 64
+# Largest picture, in decoded pixels (width x height).
+max_pixels = 100_000_000
+# Timeout of each HTTP request, in seconds.
+timeout_secs = 30
+# Minimum pause between requests, in milliseconds.
+request_delay_ms = 500
+# Allow originals on loopback, private (10/8, 192.168/16, ...), link-local and
+# other non-public addresses. Off, so that a collected URL cannot reach your
+# local network or a cloud metadata service. Redirects and DNS answers are
+# checked as well. Only turn this on to collect from servers you run yourself.
+allow_private_networks = false
+# Re-encode still JPEG and PNG pictures to drop metadata and trailing data.
+# This is lossy for JPEG and drops color profiles.
+reencode = false
+# Where pictures that break the [archive.files] rules go: "review" keeps them
+# for staff, "discard" only remembers their URL.
+nonconforming = "review"
+# The same choice for pictures the [evaluation] model rejects or fails to judge.
+evaluation_rejected = "review"
+evaluation_failed = "review"
+
+# Filters sent to Yandex with every text search.
+[archive.search]
+# orientation = "horizontal"   # horizontal, vertical, square
+# kind = "photo"               # photo, clipart, lineart, face, demotivator, ...
+# color = "color"              # color, gray, red, orange, ...
+# size = "large"               # large, medium, small
+# format = "jpg"               # jpg, png, gif
+
+# Rules checked against the decoded picture, not the URL or response headers.
+[archive.files]
+# min_width = 800
+# max_width = 10000
+# min_height = 600
+# max_height = 10000
+# Empty lists allow everything.
+allowed_formats = []           # png, jpeg, gif, webp, bmp
+allowed_types = []             # still, animated
+
+# ---------------------------------------------------------------------------
+# The web server.
+# ---------------------------------------------------------------------------
+[server]
+bind = "127.0.0.1"
+port = 8787
+# Proxies (CIDR networks) whose X-Forwarded-For header is believed, for example
+# the reverse proxy in front of the server.
+trusted_proxies = []
+# The secret address of the staff login. There is no public link to it; change it.
+admin_path = "/admin"
+request_timeout_secs = 30
+max_connections = 1024
+
+# Requests per minute and visitor address; 0 turns a limit off.
+[server.rate_limit]
+pages_per_minute = 240
+api_per_minute = 120
+beacon_per_minute = 60
+login_per_minute = 10
+# Extra requests allowed at once on top of the per-minute rate.
+burst = 20
+
+[server.cache]
+max_entries = 10000
+# How long browsers and CDNs may keep public pages, in seconds.
+html_max_age_secs = 60
+
+# ---------------------------------------------------------------------------
+# The public site.
+# ---------------------------------------------------------------------------
+[site]
+name = "Image Archive"
+# title = "Free image galleries"        # the home page title; the name when absent
+tagline = ""
+description = ""
+# The public address of the site, for canonical links and sitemaps.
+base_url = "http://localhost:8787"
+default_language = "en"
+# en, es, hi, ar, ja, ko, ru
+languages = ["en", "es", "hi", "ar", "ja", "ko", "ru"]
+# A folder that overrides templates, static files and translations.
+# theme_dir = "theme"
+# custom_css = "custom.css"             # a file in theme_dir, loaded after the styles
+# logo = "logo.svg"
+# favicon = "favicon.ico"
+# og_image = "share.png"                # the picture shown when pages are shared
+# twitter = "@example"
+# head_html = "<script defer src=\"https://stats.example/s.js\"></script>"
+# footer_html = "<p>Contact: hello@example.com</p>"
+accent_color = "#d4380d"
+items_per_page = 48
+# The deepest page number of a listing; deeper pages are 404.
+max_page_depth = 1000
+# Extra Content-Security-Policy sources, merged into the strict default per
+# directive (see [site.csp] below). Needed when head_html loads a script: the
+# default blocks inline and remote scripts.
+# Extra lines appended to robots.txt.
+# robots_extra = ["Crawl-delay: 2"]
+
+# Sources added to the Content-Security-Policy, one list per directive. They join
+# the directive's own sources (script-src 'self' https://stats.example), and a
+# directive the default lacks (connect-src) is added.
+[site.csp]
+# script-src = ["https://stats.example"]
+# connect-src = ["https://stats.example"]
+
+# CSS color variables, without the leading "--".
+[site.colors]
+# bg = "#ffffff"
+# fg = "#1a1a1a"
+
+# ---------------------------------------------------------------------------
+# Outbound proxies for Yandex, original downloads and (optionally) the model.
+# With none, connections are direct. Credentials go in the URL and are never
+# logged or shown (the dashboard shows `socks5://***@host:port`). The proxy
+# settings of the environment (HTTP_PROXY, ...) are not used.
+# ---------------------------------------------------------------------------
+[proxy]
+# round_robin (weighted, even spread), random (weighted), or sticky (one proxy
+# per job, which keeps a CAPTCHA solved on one address valid)
+strategy = "round_robin"
+# A failing proxy rests this long, doubling with every further failure up to
+# max_cooldown_secs; a success ends the rest.
+cooldown_secs = 30
+max_cooldown_secs = 900
+# Consecutive failures (connection errors, timeouts, HTTP 429) before a proxy
+# rests. A CAPTCHA or a proxy login error rests it at once.
+failure_threshold = 3
+# Connect directly when no healthy proxy is left.
+fallback_direct = true
+# On a Yandex CAPTCHA, move the search to another proxy (with fresh cookies)
+# before asking for a manual verification.
+rotate_on_challenge = true
+
+# Add one table per proxy. Requests are paced per proxy (archive.request_delay_ms).
+# [[proxy.servers]]
+# url = "socks5://user:password@127.0.0.1:1080"   # http, https, socks5 or socks5h
+# weight = 1
+# scopes = ["listing", "original"]                # listing, original, llm
+# max_concurrent = 4
+#
+# [[proxy.servers]]
+# url = "http://proxy.example.com:3128"
+# weight = 2                                      # twice the share of the first
+# scopes = ["listing", "original", "llm"]
+# max_concurrent = 8
+
+# ---------------------------------------------------------------------------
+# An OpenAI-compatible model, shared by [evaluation] and [enrich].
+# ---------------------------------------------------------------------------
+[llm]
+# Defaults to the OPENAI_BASE_URL environment variable, then OpenAI.
+# base_url = "https://api.openai.com/v1"
+# The environment variable that holds the API key. The key is never stored here.
+api_key_env = "OPENAI_API_KEY"
+model = "gpt-4.1-mini"
+timeout_secs = 60
+max_concurrency = 2
+requests_per_minute = 60
+# Send model requests through the proxies whose scopes include "llm". The model
+# address is trusted configuration, so it may be on your own network.
+use_proxy = false
+
+# ---------------------------------------------------------------------------
+# AI titles, alt texts, descriptions and tags.
+# ---------------------------------------------------------------------------
+[enrich]
+enabled = false
+# Enrich pictures as they are collected: the site queues an `enrich` job per
+# gallery (run it with `yandex site enrich`), and the folder archive writes the
+# text into index.json and the offline gallery (like --enrich).
+auto = false
+# The language of the generated text; site.default_language when absent.
+# language = "en"
+max_tags = 8
+# Replaces the built-in instructions. {language}, {max_tags} and {context} (the
+# page title, search text and so on) are filled in; the context is appended when
+# the placeholder is missing. The model always answers with JSON {title, alt,
+# description, tags}, which is checked: plain text, title <= 110 characters, alt
+# <= 160, description <= 600, tags 1-40 characters.
+# prompt = "Describe the picture for a photo catalog in {language}. {context}"
+# What the model sees: "thumbnail" (a JPEG copy) or "original" (the file as
+# stored, when it is a JPEG, PNG, WebP or GIF).
+send = "thumbnail"
+# The longest side of the thumbnail, in pixels.
+image_max_px = 1024
+
+# ---------------------------------------------------------------------------
+# Optional: let the [llm] model accept or reject each downloaded picture.
+# Remove the comments to turn it on.
+# ---------------------------------------------------------------------------
+# [evaluation]
+# goal = "A red fox in its natural habitat"   # the search text when absent
+# preset = "goal_match"                       # or "no_watermark"
+#
+# [evaluation.question]                       # replaces the preset
+# type = "binary"
+# instructions = "Is a fox clearly visible?"
+# [evaluation.question.criteria]
+# true = "A fox is clearly visible."
+# false = "There is no fox, or it is hard to see."
+
+# ---------------------------------------------------------------------------
+# View counting.
+# ---------------------------------------------------------------------------
+[views]
+flush_interval_secs = 30
+# Daily counters are kept this long; trending uses the last seven days.
+retention_days = 90
+# A visitor's repeated views of one page inside this window count once.
+dedupe_window_secs = 1800
+
+# ---------------------------------------------------------------------------
+# Collection jobs started from the site or the API.
+# ---------------------------------------------------------------------------
+[collect]
+workers = 1
+# How long a job waits at a CAPTCHA for staff before it stops.
+verify_timeout_secs = 900

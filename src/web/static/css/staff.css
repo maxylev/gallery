@@ -1,0 +1,70 @@
+/* Staff tools. Loaded only for signed-in staff; logical properties keep it right-to-left safe. */
+.staff-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .4rem 1rem; background: var(--fg); color: var(--bg); font-size: .9rem; }
+.staff-bar .staff-button { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.staff-bar a.staff-button { text-decoration: none; }
+.staff-role { opacity: .75; }
+.staff-spacer { flex: 1; }
+.staff-logout { margin: 0; }
+.staff-jobs.staff-alert { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+.staff-button, .staff-chip { display: inline-block; font: inherit; font-size: .9rem; padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--fg); cursor: pointer; text-decoration: none; line-height: 1.3; }
+.staff-button:hover, .staff-chip:hover { border-color: var(--accent); }
+.staff-button:disabled { opacity: .5; cursor: default; }
+.staff-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.staff-danger { color: #b3261e; border-color: #b3261e; }
+.staff-chip.current { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.staff-count { opacity: .7; }
+
+.staff-tools { margin-block: 1rem; padding: .8rem 1rem; border: 1px dashed var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: .7rem; }
+.staff-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
+.staff-actions-row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; }
+.staff-tools .staff-actions-row { justify-content: flex-start; }
+.staff-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem; background: var(--surface); border-radius: var(--radius); position: sticky; inset-block-end: .5rem; z-index: 5; }
+.staff-bulk-count { font-weight: 600; margin-inline-end: auto; }
+
+.staff-form { display: flex; flex-direction: column; gap: .7rem; max-inline-size: 40rem; }
+.staff-inline { max-inline-size: none; }
+.staff-field, .field { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; }
+.staff-field input, .staff-field select, .staff-field textarea, .field input, .field select, .field textarea { font: inherit; padding: .4rem .6rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); inline-size: 100%; }
+.check { display: flex; align-items: center; gap: .4rem; }
+.form-error { color: #b3261e; margin: 0; }
+.form-ok { color: #1b7a3a; margin: 0 0 1rem; }
+
+.staff-dialog { max-inline-size: min(34rem, 94vw); inline-size: 100%; padding: 1.2rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--fg); box-shadow: var(--shadow); }
+.staff-dialog::backdrop { background: rgb(0 0 0 / .5); }
+.staff-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; min-block-size: 9rem; padding: 1rem; border: 2px dashed var(--border); border-radius: var(--radius); cursor: pointer; text-align: center; }
+.staff-drop.dragging { border-color: var(--accent); background: var(--surface); }
+.staff-drop .drop-picture { max-block-size: 10rem; border-radius: .4rem; }
+.drop-details { color: var(--muted); font-size: .85rem; }
+
+.staff-badge { position: absolute; inset-block-start: .4rem; inset-inline-start: .4rem; padding: .1rem .5rem; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: .75rem; pointer-events: none; }
+.staff-tools .staff-badge { position: static; align-self: flex-start; }
+.staff-select { position: absolute; inset-block-start: .4rem; inset-inline-end: .4rem; inline-size: 1.4rem; block-size: 1.4rem; z-index: 2; }
+.tile.selected a { outline: 3px solid var(--accent); outline-offset: -3px; }
+.staff-viewer-tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-inline-start: auto; }
+
+.staff-toasts { position: fixed; inset-block-end: 1rem; inset-inline-start: 1rem; z-index: 100; display: flex; flex-direction: column; gap: .4rem; }
+.staff-toast { margin: 0; padding: .5rem .9rem; border-radius: .4rem; background: var(--fg); color: var(--bg); box-shadow: var(--shadow); cursor: pointer; }
+.staff-toast-error { background: #b3261e; color: #fff; }
+
+.staff-login, .staff-dash { max-inline-size: 60rem; margin-inline: auto; padding: 1rem; }
+.staff-panel { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); }
+.staff-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; margin: 0; }
+.staff-stats div { padding: .5rem; background: var(--surface); border-radius: .4rem; }
+.staff-stats dt { color: var(--muted); font-size: .8rem; }
+.staff-stats dd { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.staff-table-wrap { overflow-x: auto; }
+.staff-table { inline-size: 100%; border-collapse: collapse; font-size: .9rem; }
+.staff-table th, .staff-table td { padding: .35rem .5rem; text-align: start; border-block-end: 1px solid var(--border); }
+.staff-secret { padding: 1rem; border: 2px solid var(--accent); border-radius: var(--radius); margin-block-end: 1rem; overflow-wrap: anywhere; }
+.staff-user { margin-block: .5rem; padding: .5rem .8rem; border: 1px solid var(--border); border-radius: .4rem; }
+.staff-user summary { cursor: pointer; }
+.staff-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; border: 1px solid var(--border); border-radius: .4rem; }
+
+.staff-joblist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.staff-job { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .5rem .7rem; border: 1px solid var(--border); border-radius: .4rem; }
+.staff-job-verifying { border-color: var(--accent); background: var(--surface); }
+.staff-job-actions { margin-inline-start: auto; display: flex; gap: .4rem; flex-wrap: wrap; }
+.staff-job-note { flex-basis: 100%; font-size: .85rem; }
+.staff-state { padding: .05rem .5rem; border-radius: 999px; background: var(--surface); font-size: .8rem; }
+.muted { color: var(--muted); }

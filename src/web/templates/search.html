@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page" aria-labelledby="page-title">
+  <h1 id="page-title">{% if q %}{{ t("search.heading", query=q) }}{% else %}{{ t("search.heading_empty") }}{% endif %}</h1>
+  <form class="filters" role="search" action="{{ action }}" method="get">
+    <div class="filters-main">
+      <input type="search" name="q" value="{{ q }}" maxlength="200" autocomplete="off" data-suggest placeholder="{{ t('home.search_placeholder') }}" aria-label="{{ t('home.search_label') }}">
+      <button type="submit">{{ t("search.apply") }}</button>
+    </div>
+    <details class="filters-more"{% if tag or min_images or since or sort != "relevance" %} open{% endif %}>
+      <summary>{{ t("search.filters") }}</summary>
+      <div class="filters-grid">
+        <label>{{ t("search.sort") }}
+          <select name="sort">{% for k in sorts %}<option value="{{ k }}"{% if k == sort %} selected{% endif %}>{{ t("sort." ~ k) }}</option>{% endfor %}</select>
+        </label>
+        <label>{{ t("search.since") }}
+          <select name="since"><option value="">{{ t("since.any") }}</option>{% for k in sinces %}<option value="{{ k }}"{% if k == since %} selected{% endif %}>{{ t("since." ~ k) }}</option>{% endfor %}</select>
+        </label>
+        <label>{{ t("search.min_images") }}
+          <input type="number" name="min_images" min="1" max="1000000" inputmode="numeric" value="{{ min_images or '' }}">
+        </label>
+        <label>{{ t("search.tag") }}
+          <input type="text" name="tag" maxlength="60" value="{{ tag or '' }}" placeholder="{{ t('search.tag_any') }}">
+        </label>
+      </div>
+      <p><a href="{{ action }}{% if q %}?q={{ q|urlencode }}{% endif %}">{{ t("search.reset") }}</a></p>
+    </details>
+  </form>
+  {% if not searched %}
+    <p class="empty">{{ t("search.prompt") }}</p>
+  {% elif results %}
+    {% if summary %}<p class="summary" role="status">{{ t("search.summary", count=summary) }}</p>{% endif %}
+    <div class="results" role="list" aria-label="{{ t('search.results') }}">
+      {% for g in results %}<div role="listitem">{% include "partials/card.html" %}</div>
+      {% endfor %}
+    </div>
+    {% include "partials/pager.html" %}
+  {% else %}
+    <div class="empty" role="status">
+      <p><strong>{{ t("search.no_results", query=q) }}</strong></p>
+      <p>{{ t("search.no_results_hint") }}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

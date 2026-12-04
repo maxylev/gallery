@@ -1,0 +1,6 @@
+{% if site.multilingual %}<details class="lang">
+  <summary aria-label="{{ t('lang.switch') }}"><span class="visually-hidden">{{ t("lang.label") }}: </span>{% for l in langs %}{% if l.current %}{{ l.name }}{% endif %}{% endfor %}</summary>
+  <ul>
+  {% for l in langs %}<li>{% if l.current %}<span aria-current="true">{{ l.name }}</span>{% else %}<a href="{{ l.href }}" lang="{{ l.code }}" hreflang="{{ l.code }}" rel="nofollow">{{ l.name }}</a>{% endif %}</li>
+  {% endfor %}</ul>
+</details>{% endif %}

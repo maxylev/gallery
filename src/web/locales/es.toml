@@ -1,0 +1,382 @@
+# Español
+
+[meta]
+title_with_site = "{title} – {site}"
+title_page = "{title} – página {page} – {site}"
+home_description = "Busca y explora galerías de imágenes recopiladas de la web."
+gallery_fallback = "Explora las imágenes de «{title}», una galería de {count} fotos."
+image_fallback = "{title}: una imagen de la galería «{gallery}» en {site}."
+page_n = "Página {page}"
+
+[nav]
+skip = "Saltar al contenido"
+home = "Inicio"
+galleries = "Galerías"
+images = "Imágenes"
+tags = "Etiquetas"
+main = "Navegación principal"
+footer = "Pie de página"
+
+[lang]
+label = "Idioma"
+switch = "Cambiar de idioma"
+
+[theme]
+toggle = "Cambiar entre tema claro y oscuro"
+
+[home]
+search_label = "Buscar galerías"
+search_placeholder = "Busca galerías y etiquetas"
+search_button = "Buscar"
+links = "Explorar"
+
+[suggest]
+galleries = "Galerías"
+tags = "Etiquetas"
+none = "Sin sugerencias"
+count = { one = "{count} sugerencia", other = "{count} sugerencias" }
+
+[search]
+title = "Búsqueda: {query}"
+title_empty = "Búsqueda"
+heading = "Resultados para «{query}»"
+heading_empty = "Búsqueda"
+summary = { one = "{count} galería encontrada", other = "{count} galerías encontradas" }
+prompt = "Escribe una palabra o una frase para buscar en las galerías."
+no_results = "No se encontró nada para «{query}»."
+no_results_hint = "Revisa la ortografía, prueba con menos palabras o con términos más generales, o quita algún filtro."
+filters = "Filtros"
+sort = "Ordenar por"
+tag = "Etiqueta"
+tag_any = "Cualquier etiqueta"
+min_images = "Mínimo de imágenes"
+since = "Añadida"
+apply = "Aplicar"
+reset = "Quitar filtros"
+results = "Resultados de la búsqueda"
+
+[sort]
+relevance = "Relevancia"
+new = "Más recientes"
+popular = "Más vistas"
+trending = "En tendencia"
+updated = "Actualizadas recientemente"
+largest = "Con más imágenes"
+
+[since]
+any = "Cualquier fecha"
+day = "Últimas 24 horas"
+week = "Última semana"
+month = "Último mes"
+year = "Último año"
+
+[galleries]
+title = "Galerías"
+description = "Explora las galerías de imágenes más recientes, más vistas y en tendencia."
+newest = "Galerías más recientes"
+popular = "Galerías más vistas"
+trending = "En tendencia esta semana"
+images = "Imágenes más vistas"
+tags = "Etiquetas populares"
+updated = "Actualizadas recientemente"
+largest = "Galerías con más imágenes"
+see_all = "Ver todo"
+empty = "Todavía no hay galerías."
+
+[images]
+title = "Imágenes"
+description = "Las imágenes más vistas y las más recientes de todas las galerías."
+popular = "Imágenes más vistas"
+new = "Imágenes más recientes"
+empty = "Todavía no hay imágenes."
+
+[tags]
+title = "Etiquetas"
+description = "Explora las galerías por tema."
+heading = "Etiqueta: {tag}"
+tag_title = "Galerías de {tag}"
+tag_description = "Galerías de imágenes con la etiqueta «{tag}»."
+galleries = { one = "{count} galería", other = "{count} galerías" }
+empty = "Todavía no hay etiquetas."
+none_here = "Ninguna galería tiene esta etiqueta."
+
+[card]
+images = { one = "{count} imagen", other = "{count} imágenes" }
+views = { one = "{count} visita", other = "{count} visitas" }
+updated = "Actualizada el {date}"
+cover = "Portada de la galería «{title}»"
+
+[gallery]
+images = { one = "{count} imagen", other = "{count} imágenes" }
+views = { one = "{count} visita", other = "{count} visitas" }
+updated = "Actualizada el {date}"
+created = "Creada el {date}"
+empty = "Esta galería aún no tiene imágenes."
+list = "Imágenes de esta galería"
+tags = "Etiquetas"
+image_n = "{title} n.º {n}"
+open = "Abrir imagen"
+
+[image]
+dimensions = "Tamaño"
+format = "Formato"
+file_size = "Tamaño del archivo"
+source = "Origen"
+source_page = "Página de origen"
+source_hint = "Abre el sitio web donde se encontró la imagen."
+from_page = "De la página"
+download = "Descargar el original"
+prev = "Imagen anterior"
+next = "Imagen siguiente"
+position = "Imagen {n} de {total}"
+similar = "Imágenes similares"
+gallery = "Galería"
+tags = "Etiquetas"
+alt_fallback = "{title}, imagen {n}"
+pixels = "{width} × {height} px"
+
+[crumbs]
+label = "Ruta de navegación"
+
+[pager]
+label = "Paginación"
+prev = "Anterior"
+next = "Siguiente"
+page = "Página {page}"
+current = "Página {page}, página actual"
+
+[viewer]
+close = "Cerrar"
+prev = "Imagen anterior"
+next = "Imagen siguiente"
+loading = "Cargando…"
+error = "No se pudo cargar la imagen."
+open_page = "Abrir la página de la imagen"
+
+[footer]
+copyright = "© {year} {site}"
+notice = "No está afiliado a Yandex."
+
+[error]
+home = "Volver al inicio"
+retry = "Inténtalo de nuevo en {seconds} segundos."
+
+[error.e400]
+title = "Solicitud incorrecta"
+text = "No se pudo entender la solicitud."
+
+[error.e404]
+title = "Página no encontrada"
+text = "No hay nada en esta dirección. Puede que se haya movido, ocultado o eliminado."
+
+[error.e410]
+title = "Ya no existe"
+text = "Esta página se ha eliminado de forma permanente."
+
+[error.e421]
+title = "Dirección incorrecta"
+text = "Este servidor no atiende la dirección que has usado."
+
+[error.e429]
+title = "Demasiadas solicitudes"
+text = "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo."
+
+[error.e500]
+title = "Algo ha salido mal"
+text = "El servidor no pudo completar la solicitud. Inténtalo de nuevo más tarde."
+
+# Staff tools (sign-in, toolbar, dashboard, editing scripts).
+
+[staff.login]
+title = "Acceso del personal"
+username = "Nombre"
+password = "Contraseña"
+submit = "Entrar"
+failed = "Nombre o contraseña incorrectos."
+throttled = "Demasiados intentos. Espera un momento e inténtalo de nuevo."
+error = "No se pudo iniciar sesión. Inténtalo más tarde."
+
+[staff.bar]
+label = "Herramientas del personal"
+signed_in = "Sesión iniciada como {name}"
+role_admin = "Administrador"
+role_moderator = "Moderador"
+local = "Acceso local"
+dashboard = "Panel"
+new = "Nueva galería"
+search_image = "Buscar por imagen"
+jobs = "Tareas"
+logout = "Salir"
+
+[staff.action]
+create = "Crear galerías"
+collect = "Recolectar imágenes"
+upload = "Buscar por imagen"
+edit = "Editar"
+move = "Mover y revisar"
+delete = "Eliminar"
+export = "Exportar"
+jobs = "Tareas"
+
+[staff.msg]
+user_added = "Usuario añadido."
+user_saved = "Usuario guardado."
+password_reset = "Contraseña cambiada. Se cerraron las sesiones del usuario."
+token_revoked = "Token revocado."
+token_created = "Token creado."
+
+[staff.err]
+invalid = "Algunos valores no son válidos."
+self = "No puedes desactivar ni degradar tu propia cuenta."
+exists = "Ya existe un usuario con ese nombre."
+not_found = "No encontrado."
+password = "La contraseña debe tener al menos 8 caracteres."
+csrf = "El formulario caducó. Recarga la página e inténtalo de nuevo."
+
+[staff.dash]
+title = "Panel"
+jobs = "Tareas"
+jobs_empty = "Aún no hay tareas."
+totals = "Totales"
+galleries = "Galerías"
+hidden = "Galerías ocultas"
+images = "Imágenes públicas"
+review = "En revisión"
+users = "Usuarios"
+ai = "Texto con IA"
+ai_off = "El enriquecimiento con IA está desactivado."
+ai_model = "Modelo: {model}"
+ai_auto = "automático para imágenes nuevas"
+ai_none = "Sin cola"
+ai_pending = "En espera"
+ai_done = "Hechas"
+ai_failed = "Fallidas"
+ai_skipped = "Omitidas"
+proxies = "Grupo de proxies"
+proxies_empty = "No hay proxies configurados; las solicitudes salen directamente."
+proxy = "Proxy"
+requests = "Solicitudes"
+failures = "Fallos"
+in_flight = "Activas"
+state = "Estado"
+healthy = "Sano"
+resting = "En pausa"
+tokens = "Tokens de API"
+tokens_empty = "Aún no hay tokens."
+token_once = "Copia este token ahora. Solo se muestra una vez."
+token_name = "Nombre"
+token_user = "Usuario"
+token_created = "Creado"
+token_used = "Último uso"
+token_expires = "Caduca"
+token_days = "Validez (días, opcional)"
+create_token = "Crear token"
+revoke = "Revocar"
+add_user = "Añadir usuario"
+role = "Rol"
+actions = "Acciones permitidas"
+scope = "Galerías"
+scope_own = "Solo las propias"
+scope_all = "Todas"
+scope_only = "Solo las listadas"
+slugs = "Galerías listadas (un slug por línea)"
+after = "Imágenes añadidas desde"
+before = "Imágenes añadidas antes de"
+max_jobs = "Tareas por día (vacío: sin límite)"
+disabled = "Desactivado"
+save = "Guardar"
+new_password = "Nueva contraseña"
+reset_password = "Cambiar contraseña"
+
+[staff.js]
+network_error = "No se pudo contactar con el servidor."
+failed = "La acción falló."
+cancel = "Cancelar"
+ok = "Aceptar"
+save = "Guardar"
+saved = "Guardado."
+edit = "Editar"
+delete = "Eliminar"
+deleted = "Eliminado."
+moved = "Movido."
+move = "Mover a…"
+move_title = "Mover {count} imagen(es) a otra galería"
+move_hint = "Escribe la dirección o el slug de la galería de destino."
+target_gallery = "Galería de destino"
+target_required = "Indica la galería de destino."
+make_visible = "Hacer visible"
+send_to_review = "Enviar a revisión"
+visible = "Visibles"
+in_review = "En revisión"
+visibility = "Visibilidad"
+all = "Todas"
+filter = "Filtrar imágenes"
+select = "Seleccionar imágenes"
+done_selecting = "Terminar selección"
+select_image = "Seleccionar esta imagen"
+selected = "{count} seleccionadas"
+clear = "Quitar selección"
+set_cover = "Usar como portada"
+delete_image_confirm = "¿Eliminar esta imagen definitivamente?"
+delete_images_confirm = "¿Eliminar {count} imagen(es) definitivamente?"
+delete_gallery = "Eliminar galería"
+delete_gallery_confirm = "¿Eliminar la galería «{title}» y todas sus imágenes definitivamente?"
+title = "Título"
+title_optional = "Título (opcional)"
+description = "Descripción"
+alt = "Texto alternativo"
+slug = "Dirección (slug)"
+tags = "Etiquetas, separadas por comas"
+tags_optional = "Etiquetas, separadas por comas (opcional)"
+status = "Estado"
+status_public = "Pública"
+status_hidden = "Oculta"
+new_gallery = "Nueva galería"
+new_gallery_hint = "Escribe un texto de búsqueda o una dirección de Yandex Imágenes. Las imágenes se recolectan en segundo plano."
+query = "Texto de búsqueda o dirección de Yandex Imágenes"
+query_again = "Otro texto o dirección (opcional)"
+query_required = "Escribe un texto de búsqueda o una dirección."
+pages = "Páginas de resultados"
+limit = "Imágenes, como máximo"
+bad_number = "{name} debe ser un número entero de {min} a {max}."
+start = "Iniciar"
+job_started = "Iniciado. El progreso aparece en la barra."
+collect_more = "Recolectar más"
+collect_more_hint = "Busca de nuevo con la consulta de la galería salvo que indiques otra. Se omiten las imágenes ya guardadas."
+find_similar = "Buscar similares"
+find_similar_hint = "Busca imágenes como esta y las añade a la galería."
+enrich = "Generar texto con IA"
+download_json = "Descargar JSON"
+search_image = "Buscar por imagen"
+search_image_new = "Sube una imagen para encontrar similares. Irán a una galería nueva."
+search_image_into = "Sube una imagen para encontrar similares. Se añadirán a esta galería."
+drop_hint = "Suelta, pega ({key}) o haz clic para elegir una imagen"
+picture_url = "O la dirección web de la imagen"
+upload_search = "Subir y buscar"
+picture_required = "Elige una imagen o escribe su dirección web."
+picture_type = "Elige una imagen JPEG, PNG, GIF, WebP o BMP."
+picture_large = "La imagen supera {size}."
+clipboard_empty = "El portapapeles no tiene imagen. Copia una imagen o su dirección web y pega de nuevo."
+jobs_running = "Tareas: {count}"
+captcha_waiting = "Verificación necesaria ({count})"
+captcha_hint = "Yandex pide una comprobación. Ábrela, resuélvela y pulsa Continuar."
+open_captcha = "Abrir la comprobación"
+continue = "Continuar"
+stop = "Detener"
+retry = "Reintentar"
+job_page = "página {page} de {max}"
+job_saved = "{n} guardadas"
+job_review = "{n} por revisar"
+job_duplicates = "{n} duplicadas"
+job_linked = "{n} ya conocidas"
+job_enriched = "{done} de {total} imágenes"
+kind_search = "Búsqueda"
+kind_similar = "Imágenes similares"
+kind_upload = "Búsqueda por imagen"
+kind_enrich = "Texto con IA"
+state_queued = "en cola"
+state_running = "en curso"
+state_verifying = "esperando comprobación"
+state_done = "terminada"
+state_failed = "fallida"
+state_cancelled = "detenida"

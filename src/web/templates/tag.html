@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<section class="page">
+  <h1>{{ heading }}</h1>
+  <p class="lead">{{ t("tags.galleries", count=count) }}</p>
+  {% if results %}
+  <div class="cards">{% for g in results %}{% include "partials/card.html" %}{% endfor %}</div>
+  {% include "partials/pager.html" %}
+  {% else %}<p class="empty">{{ t("tags.none_here") }}</p>{% endif %}
+</section>
+{% endblock %}

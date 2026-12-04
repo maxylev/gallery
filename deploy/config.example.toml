@@ -1,0 +1,119 @@
+# A production configuration for one server behind Caddy.
+# Install it as /etc/yandex/config.toml and run:
+#   yandex site serve --config /etc/yandex/config.toml
+# Every key, with its default, is in the repository's config.example.toml and in
+# https://maxylev.github.io/gallery/reference/configuration
+#
+# Secrets (OPENAI_API_KEY) belong in /etc/yandex/yandex.env, not here. Any key
+# can also be set by an environment variable: YANDEX_SITE__BASE_URL, ...
+
+data_dir = "/var/lib/yandex"
+
+[server]
+bind = "127.0.0.1"
+port = 8787
+# Caddy runs on this machine, so its address is the one whose
+# X-Forwarded-For header is believed. With a proxy on another machine or in
+# Docker, list that network instead.
+trusted_proxies = ["127.0.0.1/32", "::1/128"]
+# The secret address of the staff login. There is no link to it anywhere.
+# Letters, digits, - and _ only. Choose your own random value.
+admin_path = "/staff-change-me-7f3a9c"
+request_timeout_secs = 30
+max_connections = 1024
+
+[server.rate_limit]
+pages_per_minute = 240
+api_per_minute = 120
+beacon_per_minute = 60
+login_per_minute = 10
+burst = 20
+
+[server.cache]
+max_entries = 10000
+html_max_age_secs = 60
+
+[site]
+name = "Example Images"
+title = "Example Images: free image galleries"
+tagline = "Search thousands of image galleries"
+description = "Browse and search galleries of images collected from the web."
+# REQUIRED for a public site: canonical links, hreflang, and sitemaps use it,
+# and requests for any other Host are redirected to it.
+base_url = "https://images.example.com"
+default_language = "en"
+languages = ["en", "es", "hi", "ar", "ja", "ko", "ru"]
+accent_color = "#d4380d"
+items_per_page = 48
+max_page_depth = 1000
+# twitter = "@example"
+# og_image = "share.png"          # a file in theme_dir
+# theme_dir = "/etc/yandex/theme"
+
+[archive]
+domain = "yandex.com"
+limit = 100
+max_pages = 2
+max_image_mib = 64
+request_delay_ms = 500
+# Re-encode JPEG and PNG originals to drop metadata and trailing data.
+reencode = false
+# Keep pictures that fail the rules for staff to review instead of publishing.
+nonconforming = "review"
+
+[collect]
+# Jobs run at the same time. Raise it only together with a proxy pool.
+workers = 1
+verify_timeout_secs = 900
+
+[views]
+flush_interval_secs = 30
+retention_days = 90
+dedupe_window_secs = 1800
+
+# ---------------------------------------------------------------------------
+# Outbound proxies for Yandex and the original files. Uncomment and add as
+# many as you have. Credentials are never logged or shown.
+# ---------------------------------------------------------------------------
+# [proxy]
+# strategy = "sticky"             # keeps a job (and its solved CAPTCHA) on one address
+# cooldown_secs = 30
+# max_cooldown_secs = 900
+# failure_threshold = 3
+# fallback_direct = false          # never reveal the server's own address
+# rotate_on_challenge = true
+#
+# [[proxy.servers]]
+# url = "socks5://user:password@proxy-1.example.net:1080"
+# weight = 1
+# scopes = ["listing", "original"]
+# max_concurrent = 4
+#
+# [[proxy.servers]]
+# url = "http://user:password@proxy-2.example.net:3128"
+# weight = 2
+# scopes = ["listing", "original"]
+# max_concurrent = 8
+
+# ---------------------------------------------------------------------------
+# AI titles, alt texts, descriptions, and tags through an OpenAI-compatible
+# endpoint. The key is read from the environment variable named by api_key_env
+# (set it in /etc/yandex/yandex.env).
+# ---------------------------------------------------------------------------
+[llm]
+# base_url = "https://openrouter.ai/api/v1"   # default: OPENAI_BASE_URL, then OpenAI
+api_key_env = "OPENAI_API_KEY"
+model = "gpt-4.1-mini"
+timeout_secs = 60
+max_concurrency = 2
+requests_per_minute = 60
+use_proxy = false
+
+[enrich]
+enabled = false
+# With auto = true every new picture is queued for AI text after collecting.
+auto = false
+# language = "en"                 # defaults to site.default_language
+max_tags = 8
+send = "thumbnail"
+image_max_px = 1024

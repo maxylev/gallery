@@ -1,0 +1,31 @@
+/* Small screens, touch, and reduced motion */
+@media (max-width: 760px) {
+  .origin { left: 8px; bottom: 8px; }
+  .topbar { position: relative; }
+  .topbar-row { flex-wrap: wrap; }
+  .topbar-title { flex: 1 1 100%; }
+  .topbar-tools { flex: 1 1 100%; justify-content: flex-start; gap: 6px; }
+  .theme-switch button { padding: 5px 6px; }
+  .topbar-tools .search { flex: 1 1 100%; order: 9; }
+  .search { flex: 1 1 100%; }
+  #count { margin-left: 0; }
+  .stage { padding: 4px 8px; }
+  .nav-button { display: none; }
+  .panel {
+    position: absolute; inset: auto 0 0 0; width: auto; max-height: 60%;
+    border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; background: var(--surface);
+  }
+  .keys { display: none; }
+  #position { display: none; }
+}
+@media (hover: none) { .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (max-height: 560px) {
+  .viewer-bar { min-height: 44px; padding-top: 4px; }
+  .keys { display: none; }
+  .foot-row { min-height: 30px; }
+  .thumb { width: 44px; height: 44px; }
+  .stage { padding-block: 4px; }
+}

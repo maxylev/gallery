@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <nav aria-label="{{ t('nav.footer') }}">
+    <a href="{{ home }}">{{ t("nav.home") }}</a>
+    <a href="{{ nav.galleries }}">{{ t("nav.galleries") }}</a>
+    <a href="{{ nav.images }}">{{ t("nav.images") }}</a>
+    <a href="{{ nav.tags }}">{{ t("nav.tags") }}</a>
+  </nav>
+  <p>{{ t("footer.copyright", year=year, site=site.name) }}</p>
+  <p class="footer-note">{{ t("footer.notice") }}</p>
+  {% if footer_html %}<div class="footer-extra">{{ footer_html|safe }}</div>{% endif %}
+</footer>

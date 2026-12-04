@@ -1,0 +1,382 @@
+# العربية
+
+[meta]
+title_with_site = "{title} – {site}"
+title_page = "{title} – الصفحة {page} – {site}"
+home_description = "ابحث في معارض الصور التي جُمعت من الويب وتصفّحها."
+gallery_fallback = "تصفّح صور معرض «{title}» الذي يضم {count} من الصور."
+image_fallback = "{title}: صورة من معرض «{gallery}» على {site}."
+page_n = "الصفحة {page}"
+
+[nav]
+skip = "انتقل إلى المحتوى"
+home = "الرئيسية"
+galleries = "المعارض"
+images = "الصور"
+tags = "الوسوم"
+main = "التنقل الرئيسي"
+footer = "تذييل الصفحة"
+
+[lang]
+label = "اللغة"
+switch = "تغيير اللغة"
+
+[theme]
+toggle = "التبديل بين المظهر الفاتح والداكن"
+
+[home]
+search_label = "البحث في المعارض"
+search_placeholder = "ابحث عن معارض ووسوم"
+search_button = "بحث"
+links = "تصفّح"
+
+[suggest]
+galleries = "المعارض"
+tags = "الوسوم"
+none = "لا توجد اقتراحات"
+count = { zero = "لا اقتراحات", one = "اقتراح واحد", two = "اقتراحان", few = "{count} اقتراحات", many = "{count} اقتراحًا", other = "{count} اقتراح" }
+
+[search]
+title = "بحث: {query}"
+title_empty = "بحث"
+heading = "نتائج البحث عن «{query}»"
+heading_empty = "بحث"
+summary = { zero = "لم يُعثر على أي معرض", one = "تم العثور على معرض واحد", two = "تم العثور على معرضين", few = "تم العثور على {count} معارض", many = "تم العثور على {count} معرضًا", other = "تم العثور على {count} معرض" }
+prompt = "اكتب كلمة أو عبارة للبحث في المعارض."
+no_results = "لم يُعثر على شيء لـ «{query}»."
+no_results_hint = "تحقق من الإملاء، أو جرّب كلمات أقل أو أعم، أو أزل بعض عوامل التصفية."
+filters = "عوامل التصفية"
+sort = "ترتيب حسب"
+tag = "الوسم"
+tag_any = "أي وسم"
+min_images = "الحد الأدنى للصور"
+since = "تاريخ الإضافة"
+apply = "تطبيق"
+reset = "إزالة عوامل التصفية"
+results = "نتائج البحث"
+
+[sort]
+relevance = "الأكثر صلة"
+new = "الأحدث"
+popular = "الأكثر مشاهدة"
+trending = "الرائج"
+updated = "المحدَّث مؤخرًا"
+largest = "الأكثر صورًا"
+
+[since]
+any = "أي وقت"
+day = "آخر 24 ساعة"
+week = "آخر أسبوع"
+month = "آخر شهر"
+year = "آخر سنة"
+
+[galleries]
+title = "المعارض"
+description = "تصفّح أحدث معارض الصور وأكثرها مشاهدة ورواجًا."
+newest = "أحدث المعارض"
+popular = "المعارض الأكثر مشاهدة"
+trending = "الرائج هذا الأسبوع"
+images = "الصور الأكثر مشاهدة"
+tags = "الوسوم الشائعة"
+updated = "المحدَّث مؤخرًا"
+largest = "المعارض الأكثر صورًا"
+see_all = "عرض الكل"
+empty = "لا توجد معارض بعد."
+
+[images]
+title = "الصور"
+description = "أكثر الصور مشاهدة وأحدثها من جميع المعارض."
+popular = "الصور الأكثر مشاهدة"
+new = "أحدث الصور"
+empty = "لا توجد صور بعد."
+
+[tags]
+title = "الوسوم"
+description = "تصفّح المعارض حسب الموضوع."
+heading = "الوسم: {tag}"
+tag_title = "معارض {tag}"
+tag_description = "معارض صور تحمل الوسم «{tag}»."
+galleries = { zero = "لا معارض", one = "معرض واحد", two = "معرضان", few = "{count} معارض", many = "{count} معرضًا", other = "{count} معرض" }
+empty = "لا توجد وسوم بعد."
+none_here = "لا يوجد معرض يحمل هذا الوسم."
+
+[card]
+images = { zero = "لا صور", one = "صورة واحدة", two = "صورتان", few = "{count} صور", many = "{count} صورة", other = "{count} صورة" }
+views = { zero = "لا مشاهدات", one = "مشاهدة واحدة", two = "مشاهدتان", few = "{count} مشاهدات", many = "{count} مشاهدة", other = "{count} مشاهدة" }
+updated = "حُدِّث في {date}"
+cover = "غلاف معرض «{title}»"
+
+[gallery]
+images = { zero = "لا صور", one = "صورة واحدة", two = "صورتان", few = "{count} صور", many = "{count} صورة", other = "{count} صورة" }
+views = { zero = "لا مشاهدات", one = "مشاهدة واحدة", two = "مشاهدتان", few = "{count} مشاهدات", many = "{count} مشاهدة", other = "{count} مشاهدة" }
+updated = "حُدِّث في {date}"
+created = "أُنشئ في {date}"
+empty = "لا توجد صور في هذا المعرض بعد."
+list = "صور هذا المعرض"
+tags = "الوسوم"
+image_n = "{title} رقم {n}"
+open = "فتح الصورة"
+
+[image]
+dimensions = "الأبعاد"
+format = "الصيغة"
+file_size = "حجم الملف"
+source = "المصدر"
+source_page = "صفحة المصدر"
+source_hint = "يفتح الموقع الذي وُجدت فيه الصورة."
+from_page = "من الصفحة"
+download = "تنزيل الأصل"
+prev = "الصورة السابقة"
+next = "الصورة التالية"
+position = "الصورة {n} من {total}"
+similar = "صور مشابهة"
+gallery = "المعرض"
+tags = "الوسوم"
+alt_fallback = "{title}، الصورة {n}"
+pixels = "{width} × {height} بكسل"
+
+[crumbs]
+label = "مسار التنقل"
+
+[pager]
+label = "ترقيم الصفحات"
+prev = "السابق"
+next = "التالي"
+page = "الصفحة {page}"
+current = "الصفحة {page}، الصفحة الحالية"
+
+[viewer]
+close = "إغلاق"
+prev = "الصورة السابقة"
+next = "الصورة التالية"
+loading = "جارٍ التحميل…"
+error = "تعذّر تحميل الصورة."
+open_page = "فتح صفحة الصورة"
+
+[footer]
+copyright = "© {year} {site}"
+notice = "غير تابع لشركة Yandex."
+
+[error]
+home = "العودة إلى الصفحة الرئيسية"
+retry = "حاول مرة أخرى بعد {seconds} ثانية."
+
+[error.e400]
+title = "طلب غير صالح"
+text = "تعذّر فهم الطلب."
+
+[error.e404]
+title = "الصفحة غير موجودة"
+text = "لا يوجد شيء في هذا العنوان. ربما نُقلت الصفحة أو أُخفيت أو حُذفت."
+
+[error.e410]
+title = "تم حذف الصفحة"
+text = "حُذفت هذه الصفحة نهائيًا."
+
+[error.e421]
+title = "عنوان غير صحيح"
+text = "هذا الخادم لا يستجيب للعنوان الذي استخدمته."
+
+[error.e429]
+title = "طلبات كثيرة جدًا"
+text = "أنت ترسل الطلبات بسرعة كبيرة. انتظر قليلًا ثم حاول مرة أخرى."
+
+[error.e500]
+title = "حدث خطأ ما"
+text = "تعذّر على الخادم إكمال الطلب. يُرجى المحاولة لاحقًا."
+
+# Staff tools (sign-in, toolbar, dashboard, editing scripts).
+
+[staff.login]
+title = "دخول الفريق"
+username = "الاسم"
+password = "كلمة المرور"
+submit = "دخول"
+failed = "الاسم أو كلمة المرور غير صحيحة."
+throttled = "محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة."
+error = "فشل الدخول. حاول لاحقًا."
+
+[staff.bar]
+label = "أدوات الفريق"
+signed_in = "تم الدخول باسم {name}"
+role_admin = "مشرف عام"
+role_moderator = "مشرف"
+local = "وصول محلي"
+dashboard = "لوحة التحكم"
+new = "معرض جديد"
+search_image = "بحث بالصورة"
+jobs = "المهام"
+logout = "خروج"
+
+[staff.action]
+create = "إنشاء المعارض"
+collect = "جمع الصور"
+upload = "البحث بالصورة"
+edit = "التحرير"
+move = "النقل والمراجعة"
+delete = "الحذف"
+export = "التصدير"
+jobs = "المهام"
+
+[staff.msg]
+user_added = "تمت إضافة المستخدم."
+user_saved = "تم حفظ المستخدم."
+password_reset = "تم تغيير كلمة المرور وإنهاء جلسات المستخدم."
+token_revoked = "تم إلغاء الرمز."
+token_created = "تم إنشاء الرمز."
+
+[staff.err]
+invalid = "بعض القيم غير صالحة."
+self = "لا يمكنك تعطيل حسابك أو خفض صلاحياته."
+exists = "يوجد مستخدم بهذا الاسم بالفعل."
+not_found = "غير موجود."
+password = "يجب ألا تقل كلمة المرور عن 8 أحرف."
+csrf = "انتهت صلاحية النموذج. أعد تحميل الصفحة وحاول مجددًا."
+
+[staff.dash]
+title = "لوحة التحكم"
+jobs = "المهام"
+jobs_empty = "لا توجد مهام بعد."
+totals = "الإجماليات"
+galleries = "المعارض"
+hidden = "المعارض المخفية"
+images = "الصور العامة"
+review = "قيد المراجعة"
+users = "المستخدمون"
+ai = "نص الذكاء الاصطناعي"
+ai_off = "إثراء الذكاء الاصطناعي متوقف."
+ai_model = "النموذج: {model}"
+ai_auto = "تلقائي للصور الجديدة"
+ai_none = "غير مجدولة"
+ai_pending = "في الانتظار"
+ai_done = "مكتملة"
+ai_failed = "فاشلة"
+ai_skipped = "متخطاة"
+proxies = "مجموعة الوكلاء"
+proxies_empty = "لم يتم إعداد وكلاء؛ تخرج الطلبات مباشرة."
+proxy = "الوكيل"
+requests = "الطلبات"
+failures = "الإخفاقات"
+in_flight = "نشطة"
+state = "الحالة"
+healthy = "سليم"
+resting = "في راحة"
+tokens = "رموز API"
+tokens_empty = "لا توجد رموز بعد."
+token_once = "انسخ هذا الرمز الآن. يظهر مرة واحدة فقط."
+token_name = "الاسم"
+token_user = "المستخدم"
+token_created = "تاريخ الإنشاء"
+token_used = "آخر استخدام"
+token_expires = "ينتهي"
+token_days = "الصلاحية (أيام، اختياري)"
+create_token = "إنشاء رمز"
+revoke = "إلغاء"
+add_user = "إضافة مستخدم"
+role = "الدور"
+actions = "الإجراءات المسموح بها"
+scope = "المعارض"
+scope_own = "معارضه فقط"
+scope_all = "كل المعارض"
+scope_only = "المعارض المحددة فقط"
+slugs = "المعارض المحددة (معرّف في كل سطر)"
+after = "الصور المضافة من"
+before = "الصور المضافة قبل"
+max_jobs = "المهام يوميًا (فارغ: بلا حد)"
+disabled = "معطّل"
+save = "حفظ"
+new_password = "كلمة مرور جديدة"
+reset_password = "تغيير كلمة المرور"
+
+[staff.js]
+network_error = "تعذر الوصول إلى الخادم."
+failed = "فشل الإجراء."
+cancel = "إلغاء"
+ok = "موافق"
+save = "حفظ"
+saved = "تم الحفظ."
+edit = "تحرير"
+delete = "حذف"
+deleted = "تم الحذف."
+moved = "تم النقل."
+move = "نقل إلى…"
+move_title = "نقل {count} صورة إلى معرض آخر"
+move_hint = "أدخل عنوان المعرض الهدف أو معرّفه."
+target_gallery = "المعرض الهدف"
+target_required = "حدّد المعرض الهدف."
+make_visible = "جعلها ظاهرة"
+send_to_review = "إرسال للمراجعة"
+visible = "ظاهرة"
+in_review = "قيد المراجعة"
+visibility = "الظهور"
+all = "الكل"
+filter = "تصفية الصور"
+select = "تحديد الصور"
+done_selecting = "إنهاء التحديد"
+select_image = "تحديد هذه الصورة"
+selected = "تم تحديد {count}"
+clear = "إلغاء التحديد"
+set_cover = "استخدام كغلاف"
+delete_image_confirm = "حذف هذه الصورة نهائيًا؟"
+delete_images_confirm = "حذف {count} صورة نهائيًا؟"
+delete_gallery = "حذف المعرض"
+delete_gallery_confirm = "حذف المعرض «{title}» وكل صوره نهائيًا؟"
+title = "العنوان"
+title_optional = "العنوان (اختياري)"
+description = "الوصف"
+alt = "النص البديل"
+slug = "العنوان (المعرّف)"
+tags = "الوسوم مفصولة بفواصل"
+tags_optional = "الوسوم مفصولة بفواصل (اختياري)"
+status = "الحالة"
+status_public = "عام"
+status_hidden = "مخفي"
+new_gallery = "معرض جديد"
+new_gallery_hint = "أدخل نص بحث أو عنوان Yandex Images. تُجمع الصور في الخلفية."
+query = "نص البحث أو عنوان Yandex Images"
+query_again = "نص بحث أو عنوان آخر (اختياري)"
+query_required = "أدخل نص بحث أو عنوانًا."
+pages = "صفحات النتائج"
+limit = "الحد الأقصى للصور"
+bad_number = "يجب أن يكون {name} عددًا صحيحًا من {min} إلى {max}."
+start = "ابدأ"
+job_started = "بدأت المهمة. يظهر التقدم في الشريط."
+collect_more = "جمع المزيد"
+collect_more_hint = "يبحث مجددًا بنص المعرض ما لم تُدخل نصًا آخر. تُتخطى الصور المحفوظة."
+find_similar = "بحث عن مشابهة"
+find_similar_hint = "يبحث عن صور مشابهة ويضيفها إلى المعرض."
+enrich = "كتابة نص بالذكاء الاصطناعي"
+download_json = "تنزيل JSON"
+search_image = "بحث بالصورة"
+search_image_new = "ارفع صورة للعثور على مشابهة. ستُضاف إلى معرض جديد."
+search_image_into = "ارفع صورة للعثور على مشابهة. ستُضاف إلى هذا المعرض."
+drop_hint = "أفلت الصورة أو الصقها ({key}) أو انقر للاختيار"
+picture_url = "أو عنوان الصورة على الويب"
+upload_search = "رفع وبحث"
+picture_required = "اختر صورة أو أدخل عنوانها."
+picture_type = "اختر صورة JPEG أو PNG أو GIF أو WebP أو BMP."
+picture_large = "الصورة أكبر من {size}."
+clipboard_empty = "الحافظة لا تحتوي على صورة. انسخ صورة أو عنوانها ثم الصق مجددًا."
+jobs_running = "المهام: {count}"
+captcha_waiting = "مطلوب تحقق ({count})"
+captcha_hint = "يطلب Yandex تحققًا. افتحه وأكمله ثم اضغط متابعة."
+open_captcha = "فتح التحقق"
+continue = "متابعة"
+stop = "إيقاف"
+retry = "إعادة المحاولة"
+job_page = "الصفحة {page} من {max}"
+job_saved = "تم حفظ {n}"
+job_review = "{n} للمراجعة"
+job_duplicates = "{n} مكررة"
+job_linked = "{n} معروفة مسبقًا"
+job_enriched = "{done} من {total} صورة"
+kind_search = "بحث"
+kind_similar = "صور مشابهة"
+kind_upload = "بحث بالصورة"
+kind_enrich = "نص بالذكاء الاصطناعي"
+state_queued = "في الانتظار"
+state_running = "قيد التشغيل"
+state_verifying = "بانتظار التحقق"
+state_done = "اكتملت"
+state_failed = "فشلت"
+state_cancelled = "أُوقفت"

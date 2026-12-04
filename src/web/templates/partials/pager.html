@@ -1,0 +1,7 @@
+{% if pager.show %}<nav class="pager" aria-label="{{ t('pager.label') }}">
+  {% if pager.prev %}<a class="pager-prev" rel="prev" href="{{ pager.prev }}">{{ t("pager.prev") }}</a>{% else %}<span></span>{% endif %}
+  {% if pager.numbers %}<ol>
+  {% for n in pager.numbers %}{% if n.gap %}<li aria-hidden="true">…</li>{% elif n.current %}<li><span class="current" aria-current="page" aria-label="{{ t('pager.current', page=n.n) }}">{{ n.n }}</span></li>{% else %}<li><a href="{{ n.href }}" aria-label="{{ t('pager.page', page=n.n) }}">{{ n.n }}</a></li>{% endif %}
+  {% endfor %}</ol>{% else %}<span class="pager-page">{{ t("pager.page", page=pager.page) }}</span>{% endif %}
+  {% if pager.next %}<a class="pager-next" rel="next" href="{{ pager.next }}">{{ t("pager.next") }}</a>{% else %}<span></span>{% endif %}
+</nav>{% endif %}

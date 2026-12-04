@@ -1,0 +1,14 @@
+# Send only what the build needs.
+*
+!Cargo.toml
+!Cargo.lock
+!src/
+!docs/public/logo.svg
+# Never part of an image, even if the patterns above change.
+.env
+.DS_Store
+target
+data
+docs/node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/

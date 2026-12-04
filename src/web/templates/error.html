@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page error-page">
+  <p class="error-code">{{ status }}</p>
+  <h1>{{ error_title }}</h1>
+  <p class="lead">{{ error_text }}</p>
+  {% if retry %}<p>{{ retry }}</p>{% endif %}
+  <p><a class="button" href="{{ home }}">{{ t("error.home") }}</a></p>
+</section>
+{% endblock %}

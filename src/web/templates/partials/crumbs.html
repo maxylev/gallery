@@ -1,0 +1,5 @@
+{% if crumbs|length > 1 %}<nav class="crumbs" aria-label="{{ t('crumbs.label') }}">
+  <ol>
+  {% for c in crumbs %}<li>{% if c.href %}<a href="{{ c.href }}">{{ c.name }}</a>{% else %}<span aria-current="page">{{ c.name }}</span>{% endif %}</li>
+  {% endfor %}</ol>
+</nav>{% endif %}

@@ -1,0 +1,11 @@
+<label class="field"><span>{{ t("staff.dash.role") }}</span>
+  <select name="role"><option value="moderator"{% if user.role != "admin" %} selected{% endif %}>{{ t("staff.bar.role_moderator") }}</option><option value="admin"{% if user.role == "admin" %} selected{% endif %}>{{ t("staff.bar.role_admin") }}</option></select></label>
+<fieldset class="staff-actions"><legend>{{ t("staff.dash.actions") }}</legend>
+  {% for a in actions %}<label class="check"><input type="checkbox" name="action" value="{{ a }}"{% if a in user.actions %} checked{% endif %}> {{ t("staff.action." ~ a) }}</label>{% endfor %}
+</fieldset>
+<label class="field"><span>{{ t("staff.dash.scope") }}</span>
+  <select name="scope"><option value="own"{% if user.scope == "own" %} selected{% endif %}>{{ t("staff.dash.scope_own") }}</option><option value="all"{% if user.scope == "all" %} selected{% endif %}>{{ t("staff.dash.scope_all") }}</option><option value="only"{% if user.scope == "only" %} selected{% endif %}>{{ t("staff.dash.scope_only") }}</option></select></label>
+<label class="field"><span>{{ t("staff.dash.slugs") }}</span><textarea name="slugs" rows="2" maxlength="4000">{{ user.slugs }}</textarea></label>
+<label class="field"><span>{{ t("staff.dash.after") }}</span><input type="date" name="after" value="{{ user.after or '' }}"></label>
+<label class="field"><span>{{ t("staff.dash.before") }}</span><input type="date" name="before" value="{{ user.before or '' }}"></label>
+<label class="field"><span>{{ t("staff.dash.max_jobs") }}</span><input type="number" name="max_jobs" min="0" inputmode="numeric" value="{{ user.max_jobs if user.max_jobs is not none else '' }}"></label>

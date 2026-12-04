@@ -1,0 +1,67 @@
+# systemd unit for the yandex website.
+#
+#   sudo useradd --system --home-dir /var/lib/yandex --shell /usr/sbin/nologin yandex
+#   sudo install -m 0755 yandex /usr/local/bin/yandex
+#   sudo install -d -m 0750 -o root -g yandex /etc/yandex
+#   sudo install -m 0640 -o root -g yandex config.example.toml /etc/yandex/config.toml
+#   sudo install -m 0640 -o root -g yandex /dev/null /etc/yandex/yandex.env
+#   sudo cp yandex.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now yandex
+
+[Unit]
+Description=yandex image gallery website
+Documentation=https://maxylev.github.io/gallery/guide/deploy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=yandex
+Group=yandex
+# Secrets such as OPENAI_API_KEY (and YANDEX_* overrides) go here, not in the
+# configuration file. The leading "-" makes the file optional.
+EnvironmentFile=-/etc/yandex/yandex.env
+Environment=YANDEX_LOG=info
+ExecStart=/usr/local/bin/yandex site serve --config /etc/yandex/config.toml
+# The server finishes in-flight requests (up to 10 s), flushes view counters,
+# and puts running jobs back in the queue when it gets SIGTERM.
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+
+# /var/lib/yandex is created, owned by the service user, and the only place the
+# service may write. Set data_dir = "/var/lib/yandex" in the configuration.
+StateDirectory=yandex
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/yandex
+ReadWritePaths=/var/lib/yandex
+UMask=0027
+
+# Hardening.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,382 @@
+# 日本語
+
+[meta]
+title_with_site = "{title} – {site}"
+title_page = "{title} – {page}ページ目 – {site}"
+home_description = "ウェブから集めた画像ギャラリーを検索・閲覧できます。"
+gallery_fallback = "{count}枚の画像を収めたギャラリー「{title}」の画像一覧です。"
+image_fallback = "{title}：{site}のギャラリー「{gallery}」の画像です。"
+page_n = "{page}ページ目"
+
+[nav]
+skip = "本文へスキップ"
+home = "ホーム"
+galleries = "ギャラリー"
+images = "画像"
+tags = "タグ"
+main = "メインナビゲーション"
+footer = "フッター"
+
+[lang]
+label = "言語"
+switch = "言語を変更"
+
+[theme]
+toggle = "ライトテーマとダークテーマを切り替え"
+
+[home]
+search_label = "ギャラリーを検索"
+search_placeholder = "ギャラリーやタグを検索"
+search_button = "検索"
+links = "見る"
+
+[suggest]
+galleries = "ギャラリー"
+tags = "タグ"
+none = "候補はありません"
+count = { other = "候補 {count} 件" }
+
+[search]
+title = "検索：{query}"
+title_empty = "検索"
+heading = "「{query}」の検索結果"
+heading_empty = "検索"
+summary = { other = "{count}件のギャラリーが見つかりました" }
+prompt = "ギャラリーを探すには、単語やフレーズを入力してください。"
+no_results = "「{query}」に一致するものは見つかりませんでした。"
+no_results_hint = "綴りを確認するか、語数を減らす・より一般的な言葉にする・絞り込み条件を外すなどをお試しください。"
+filters = "絞り込み"
+sort = "並べ替え"
+tag = "タグ"
+tag_any = "すべてのタグ"
+min_images = "最低画像数"
+since = "追加時期"
+apply = "適用"
+reset = "絞り込みを解除"
+results = "検索結果"
+
+[sort]
+relevance = "関連度順"
+new = "新着順"
+popular = "閲覧数順"
+trending = "急上昇"
+updated = "最近更新"
+largest = "画像数順"
+
+[since]
+any = "すべての期間"
+day = "過去24時間"
+week = "過去1週間"
+month = "過去1か月"
+year = "過去1年"
+
+[galleries]
+title = "ギャラリー"
+description = "新着・人気・急上昇の画像ギャラリーを見られます。"
+newest = "新着ギャラリー"
+popular = "よく見られているギャラリー"
+trending = "今週の急上昇"
+images = "よく見られている画像"
+tags = "人気のタグ"
+updated = "最近更新されたギャラリー"
+largest = "画像数の多いギャラリー"
+see_all = "すべて見る"
+empty = "ギャラリーはまだありません。"
+
+[images]
+title = "画像"
+description = "すべてのギャラリーから、よく見られている画像と新着画像を表示します。"
+popular = "よく見られている画像"
+new = "新着画像"
+empty = "画像はまだありません。"
+
+[tags]
+title = "タグ"
+description = "テーマ別にギャラリーを探せます。"
+heading = "タグ：{tag}"
+tag_title = "「{tag}」のギャラリー"
+tag_description = "「{tag}」のタグが付いた画像ギャラリーです。"
+galleries = { other = "{count}件のギャラリー" }
+empty = "タグはまだありません。"
+none_here = "このタグが付いたギャラリーはありません。"
+
+[card]
+images = { other = "{count}枚の画像" }
+views = { other = "{count}回表示" }
+updated = "{date}に更新"
+cover = "ギャラリー「{title}」のカバー画像"
+
+[gallery]
+images = { other = "{count}枚の画像" }
+views = { other = "{count}回表示" }
+updated = "{date}に更新"
+created = "{date}に作成"
+empty = "このギャラリーにはまだ画像がありません。"
+list = "このギャラリーの画像"
+tags = "タグ"
+image_n = "{title} その{n}"
+open = "画像を開く"
+
+[image]
+dimensions = "サイズ"
+format = "形式"
+file_size = "ファイルサイズ"
+source = "出典"
+source_page = "元のページ"
+source_hint = "この画像が見つかったウェブサイトを開きます。"
+from_page = "ページの内容"
+download = "オリジナルをダウンロード"
+prev = "前の画像"
+next = "次の画像"
+position = "{total}枚中{n}枚目"
+similar = "類似画像"
+gallery = "ギャラリー"
+tags = "タグ"
+alt_fallback = "{title}（{n}枚目）"
+pixels = "{width} × {height} px"
+
+[crumbs]
+label = "パンくずリスト"
+
+[pager]
+label = "ページ送り"
+prev = "前へ"
+next = "次へ"
+page = "{page}ページ目"
+current = "{page}ページ目（現在のページ）"
+
+[viewer]
+close = "閉じる"
+prev = "前の画像"
+next = "次の画像"
+loading = "読み込み中…"
+error = "画像を読み込めませんでした。"
+open_page = "画像のページを開く"
+
+[footer]
+copyright = "© {year} {site}"
+notice = "Yandex とは提携していません。"
+
+[error]
+home = "ホームに戻る"
+retry = "{seconds}秒後にもう一度お試しください。"
+
+[error.e400]
+title = "不正なリクエスト"
+text = "リクエストを解釈できませんでした。"
+
+[error.e404]
+title = "ページが見つかりません"
+text = "このアドレスには何もありません。移動、非公開、または削除された可能性があります。"
+
+[error.e410]
+title = "削除されました"
+text = "このページは完全に削除されました。"
+
+[error.e421]
+title = "アドレスが違います"
+text = "このサーバーは、使用されたアドレスには対応していません。"
+
+[error.e429]
+title = "リクエストが多すぎます"
+text = "リクエストの送信が速すぎます。しばらく待ってからもう一度お試しください。"
+
+[error.e500]
+title = "問題が発生しました"
+text = "サーバーがリクエストを処理できませんでした。しばらくしてからもう一度お試しください。"
+
+# Staff tools (sign-in, toolbar, dashboard, editing scripts).
+
+[staff.login]
+title = "スタッフログイン"
+username = "ユーザー名"
+password = "パスワード"
+submit = "ログイン"
+failed = "ユーザー名またはパスワードが違います。"
+throttled = "試行回数が多すぎます。しばらく待ってからやり直してください。"
+error = "ログインに失敗しました。後でもう一度お試しください。"
+
+[staff.bar]
+label = "スタッフ用ツール"
+signed_in = "{name} としてログイン中"
+role_admin = "管理者"
+role_moderator = "モデレーター"
+local = "ローカルアクセス"
+dashboard = "ダッシュボード"
+new = "新しいギャラリー"
+search_image = "画像で検索"
+jobs = "ジョブ"
+logout = "ログアウト"
+
+[staff.action]
+create = "ギャラリーの作成"
+collect = "画像の収集"
+upload = "画像で検索"
+edit = "編集"
+move = "移動とレビュー"
+delete = "削除"
+export = "エクスポート"
+jobs = "ジョブ"
+
+[staff.msg]
+user_added = "ユーザーを追加しました。"
+user_saved = "ユーザーを保存しました。"
+password_reset = "パスワードを変更し、ユーザーのセッションを終了しました。"
+token_revoked = "トークンを失効させました。"
+token_created = "トークンを作成しました。"
+
+[staff.err]
+invalid = "無効な値があります。"
+self = "自分のアカウントを無効化したり降格したりすることはできません。"
+exists = "この名前のユーザーは既に存在します。"
+not_found = "見つかりません。"
+password = "パスワードは8文字以上にしてください。"
+csrf = "フォームの有効期限が切れました。ページを再読み込みしてください。"
+
+[staff.dash]
+title = "ダッシュボード"
+jobs = "ジョブ"
+jobs_empty = "ジョブはまだありません。"
+totals = "合計"
+galleries = "ギャラリー"
+hidden = "非公開ギャラリー"
+images = "公開画像"
+review = "レビュー中"
+users = "ユーザー"
+ai = "AIテキスト"
+ai_off = "AIによる補完はオフです。"
+ai_model = "モデル: {model}"
+ai_auto = "新しい画像に自動"
+ai_none = "未キュー"
+ai_pending = "待機中"
+ai_done = "完了"
+ai_failed = "失敗"
+ai_skipped = "スキップ"
+proxies = "プロキシプール"
+proxies_empty = "プロキシは設定されていません。直接接続します。"
+proxy = "プロキシ"
+requests = "リクエスト"
+failures = "失敗"
+in_flight = "実行中"
+state = "状態"
+healthy = "正常"
+resting = "休止中"
+tokens = "APIトークン"
+tokens_empty = "トークンはまだありません。"
+token_once = "このトークンは今すぐコピーしてください。表示されるのは一度だけです。"
+token_name = "名前"
+token_user = "ユーザー"
+token_created = "作成日"
+token_used = "最終使用"
+token_expires = "有効期限"
+token_days = "有効日数(任意)"
+create_token = "トークンを作成"
+revoke = "失効"
+add_user = "ユーザーを追加"
+role = "役割"
+actions = "許可する操作"
+scope = "対象ギャラリー"
+scope_own = "自分のもの"
+scope_all = "すべて"
+scope_only = "指定したもののみ"
+slugs = "対象ギャラリー(1行に1スラッグ)"
+after = "この日以降に追加された画像"
+before = "この日より前に追加された画像"
+max_jobs = "1日のジョブ数(空欄: 無制限)"
+disabled = "無効"
+save = "保存"
+new_password = "新しいパスワード"
+reset_password = "パスワードを変更"
+
+[staff.js]
+network_error = "サーバーに接続できませんでした。"
+failed = "操作に失敗しました。"
+cancel = "キャンセル"
+ok = "了解"
+save = "保存"
+saved = "保存しました。"
+edit = "編集"
+delete = "削除"
+deleted = "削除しました。"
+moved = "移動しました。"
+move = "移動先…"
+move_title = "{count} 件の画像を別のギャラリーへ移動"
+move_hint = "移動先ギャラリーのアドレスまたはスラッグを入力してください。"
+target_gallery = "移動先ギャラリー"
+target_required = "移動先ギャラリーを指定してください。"
+make_visible = "公開する"
+send_to_review = "レビューへ送る"
+visible = "公開"
+in_review = "レビュー中"
+visibility = "公開状態"
+all = "すべて"
+filter = "画像の絞り込み"
+select = "画像を選択"
+done_selecting = "選択を終了"
+select_image = "この画像を選択"
+selected = "{count} 件を選択中"
+clear = "選択を解除"
+set_cover = "カバーにする"
+delete_image_confirm = "この画像を完全に削除しますか?"
+delete_images_confirm = "{count} 件の画像を完全に削除しますか?"
+delete_gallery = "ギャラリーを削除"
+delete_gallery_confirm = "ギャラリー「{title}」とすべての画像を完全に削除しますか?"
+title = "タイトル"
+title_optional = "タイトル(任意)"
+description = "説明"
+alt = "代替テキスト"
+slug = "アドレス(スラッグ)"
+tags = "タグ(カンマ区切り)"
+tags_optional = "タグ(カンマ区切り、任意)"
+status = "状態"
+status_public = "公開"
+status_hidden = "非公開"
+new_gallery = "新しいギャラリー"
+new_gallery_hint = "検索語または Yandex 画像検索のアドレスを入力してください。画像はバックグラウンドで収集されます。"
+query = "検索語または Yandex 画像検索のアドレス"
+query_again = "別の検索語またはアドレス(任意)"
+query_required = "検索語またはアドレスを入力してください。"
+pages = "結果ページ数"
+limit = "画像の上限"
+bad_number = "{name} は {min} から {max} の整数にしてください。"
+start = "開始"
+job_started = "開始しました。進行状況はツールバーに表示されます。"
+collect_more = "さらに収集"
+collect_more_hint = "別の検索語を入力しない限り、ギャラリー自身の検索語で再検索します。保存済みの画像は除外されます。"
+find_similar = "類似画像を探す"
+find_similar_hint = "この画像に似た画像を探してギャラリーに追加します。"
+enrich = "AIテキストを生成"
+download_json = "JSONをダウンロード"
+search_image = "画像で検索"
+search_image_new = "画像をアップロードして類似画像を探します。結果は新しいギャラリーに入ります。"
+search_image_into = "画像をアップロードして類似画像を探します。結果はこのギャラリーに追加されます。"
+drop_hint = "ここにドロップ、貼り付け({key})、またはクリックして選択"
+picture_url = "または画像のWebアドレス"
+upload_search = "アップロードして検索"
+picture_required = "画像を選ぶか、そのWebアドレスを入力してください。"
+picture_type = "JPEG、PNG、GIF、WebP、BMP のいずれかを選んでください。"
+picture_large = "画像が {size} を超えています。"
+clipboard_empty = "クリップボードに画像がありません。画像またはそのアドレスをコピーして貼り付けてください。"
+jobs_running = "ジョブ: {count}"
+captcha_waiting = "確認が必要です({count})"
+captcha_hint = "Yandex が確認を求めています。開いて解決し、「続行」を押してください。"
+open_captcha = "確認を開く"
+continue = "続行"
+stop = "停止"
+retry = "再試行"
+job_page = "{page}/{max} ページ"
+job_saved = "{n} 件保存"
+job_review = "{n} 件レビュー待ち"
+job_duplicates = "重複 {n} 件"
+job_linked = "既知 {n} 件"
+job_enriched = "{total} 件中 {done} 件"
+kind_search = "検索"
+kind_similar = "類似画像"
+kind_upload = "画像で検索"
+kind_enrich = "AIテキスト"
+state_queued = "待機中"
+state_running = "実行中"
+state_verifying = "確認待ち"
+state_done = "完了"
+state_failed = "失敗"
+state_cancelled = "停止済み"

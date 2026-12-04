@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block body_class %}home{% endblock %}
+{% block header %}
+<header class="site-header site-header-minimal">
+  <nav class="nav" aria-label="{{ t('nav.main') }}">
+    <a href="{{ nav.galleries }}">{{ t("nav.galleries") }}</a>
+    <a href="{{ nav.tags }}">{{ t("nav.tags") }}</a>
+  </nav>
+  <div class="tools">
+    {% include "partials/lang.html" %}
+    <button type="button" class="icon-button" data-theme-toggle hidden aria-label="{{ t('theme.toggle') }}"><span aria-hidden="true">◐</span></button>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1 class="hero-brand"><img src="{{ logo }}" width="72" height="72" alt=""><span>{{ site.name }}</span></h1>
+  {% if site.tagline %}<p class="tagline">{{ site.tagline }}</p>{% endif %}
+  <form class="search search-hero" role="search" action="{{ search_action }}" method="get">
+    <input type="search" name="q" maxlength="200" autocomplete="off" autofocus data-suggest placeholder="{{ t('home.search_placeholder') }}" aria-label="{{ t('home.search_label') }}">
+    <button type="submit">{{ t("home.search_button") }}</button>
+  </form>
+  <nav class="quick" aria-label="{{ t('home.links') }}">
+    <a href="{{ nav.galleries }}">{{ t("nav.galleries") }}</a>
+    <a href="{{ nav.tags }}">{{ t("nav.tags") }}</a>
+  </nav>
+</div>
+{% endblock %}
+{% block footer %}
+<footer class="site-footer site-footer-minimal">
+  <p>{{ t("footer.copyright", year=year, site=site.name) }}</p>
+  <p class="footer-note">{{ t("footer.notice") }}</p>
+  {% if footer_html %}<div class="footer-extra">{{ footer_html|safe }}</div>{% endif %}
+</footer>
+{% endblock %}

@@ -1,0 +1,12 @@
+# Used by docker-compose.yml. {$DOMAIN} comes from the environment.
+{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 65MiB
+	}
+	header {
+		-Server
+	}
+	# The app container is reachable by its service name.
+	reverse_proxy app:8787
+}

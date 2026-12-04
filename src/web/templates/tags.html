@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/crumbs.html" %}
+<section class="page">
+  <h1>{{ heading }}</h1>
+  {% if tags %}
+  <ul class="chips chips-large">{% for tag in tags %}<li><a class="chip" href="{{ p }}{{ tag.path }}">{{ tag.name }} <span class="chip-count">{{ num(tag.gallery_count) }}</span></a></li>{% endfor %}</ul>
+  {% include "partials/pager.html" %}
+  {% else %}<p class="empty">{{ t("tags.empty") }}</p>{% endif %}
+</section>
+{% endblock %}

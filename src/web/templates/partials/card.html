@@ -1,0 +1,9 @@
+<article class="card">
+  {% if g.cover %}<a class="card-media" href="{{ p }}{{ g.path }}" tabindex="-1"><img src="{{ g.cover.thumb.src }}" srcset="{{ g.cover.thumb.srcset }}" sizes="(min-width: 720px) 320px, 100vw" width="{{ g.cover.thumb.width }}" height="{{ g.cover.thumb.height }}" alt="{{ g.cover.alt }}" loading="lazy" decoding="async"></a>{% else %}<span class="card-media card-empty" aria-hidden="true"></span>{% endif %}
+  <div class="card-body">
+    <h3 class="card-title"><a href="{{ p }}{{ g.path }}">{{ g.title }}</a></h3>
+    {% if g.excerpt %}<p class="card-text">{{ g.excerpt }}</p>{% endif %}
+    {% if g.tags %}<ul class="chips">{% for tag in g.tags[:5] %}{% include "partials/chip.html" %}{% endfor %}</ul>{% endif %}
+    <p class="meta"><span>{{ t("card.images", count=g.image_count) }}</span><span>{{ t("card.views", count=g.view_count) }}</span><span><time datetime="{{ g.updated }}">{{ t("card.updated", date=g.updated) }}</time></span></p>
+  </div>
+</article>

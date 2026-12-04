@@ -1,0 +1,80 @@
+# The website and Caddy (automatic HTTPS) with Docker Compose.
+#
+#   cd deploy
+#   cp config.example.toml compose-config.toml      # edit it, see the notes below
+#   echo 'DOMAIN=images.example.com' > .env
+#   echo 'OPENAI_API_KEY=sk-...' >> .env             # only if you use AI text
+#   docker compose up -d
+#
+# Create the first admin (there is no loopback shortcut inside a container):
+#   printf '%s\n' 'a long password' | \
+#     docker compose exec -T app yandex site user add admin --role admin --password-stdin
+#
+# In compose-config.toml set:
+#   data_dir = "/data"
+#   [server]  trusted_proxies = ["172.29.0.0/24"]                     (the network below)
+#   [site]    base_url = "https://images.example.com"                 (your domain)
+
+services:
+  app:
+    image: ghcr.io/maxylev/gallery:latest
+    # To build the image from the repository instead:
+    # build: { context: .., dockerfile: Dockerfile }
+    restart: unless-stopped
+    command: ["site", "serve", "--bind", "0.0.0.0", "--data-dir", "/data", "--config", "/etc/yandex/config.toml"]
+    environment:
+      # Any YANDEX_<SECTION>__<KEY> variable overrides the file.
+      YANDEX_SITE__BASE_URL: "https://${DOMAIN:?set DOMAIN in .env}"
+      YANDEX_LOG: info
+      # The key named by llm.api_key_env; leave unset when AI text is off.
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    volumes:
+      - app-data:/data
+      - ./compose-config.toml:/etc/yandex/config.toml:ro
+    # Not published on the host: only Caddy reaches it.
+    expose:
+      - "8787"
+    networks:
+      web:
+        ipv4_address: 172.29.0.10
+    # Run as the image's user (10001). A bind-mounted data directory must be
+    # writable by it: chown 10001:10001 ./data
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:?set DOMAIN in .env}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile.compose:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      web:
+        ipv4_address: 172.29.0.2
+
+volumes:
+  app-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  web:
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24

@@ -1,0 +1,26 @@
+<title>{{ head.title }}</title>
+<meta name="description" content="{{ head.description }}">
+<meta name="robots" content="{{ head.robots }}">
+{% if head.canonical %}<link rel="canonical" href="{{ head.canonical }}">
+{% endif %}{% for a in head.alternates %}<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.href }}">
+{% endfor %}{% if head.x_default %}<link rel="alternate" hreflang="x-default" href="{{ head.x_default }}">
+{% endif %}{% if head.prev %}<link rel="prev" href="{{ head.prev }}">
+{% endif %}{% if head.next %}<link rel="next" href="{{ head.next }}">
+{% endif %}<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{{ head.og_type }}">
+<meta property="og:title" content="{{ head.title }}">
+<meta property="og:description" content="{{ head.description }}">
+{% if head.canonical %}<meta property="og:url" content="{{ head.canonical }}">
+{% endif %}<meta property="og:locale" content="{{ head.og_locale }}">
+{% for l in head.og_locales %}<meta property="og:locale:alternate" content="{{ l }}">
+{% endfor %}{% if head.image %}<meta property="og:image" content="{{ head.image.url }}">
+{% if head.image.width %}<meta property="og:image:width" content="{{ head.image.width }}">
+<meta property="og:image:height" content="{{ head.image.height }}">
+{% endif %}{% if head.image.alt %}<meta property="og:image:alt" content="{{ head.image.alt }}">
+{% endif %}{% endif %}<meta name="twitter:card" content="{% if head.image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ head.title }}">
+<meta name="twitter:description" content="{{ head.description }}">
+{% if head.image %}<meta name="twitter:image" content="{{ head.image.url }}">
+{% endif %}{% if head.twitter %}<meta name="twitter:site" content="{{ head.twitter }}">
+{% endif %}{% for j in head.jsonld %}<script type="application/ld+json">{{ j|safe }}</script>
+{% endfor %}

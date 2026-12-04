@@ -1,0 +1,383 @@
+# English: the reference catalog. Every other catalog has exactly these keys and placeholders.
+# A message with plural forms is a table of CLDR categories (zero, one, two, few, many, other).
+
+[meta]
+title_with_site = "{title} – {site}"
+title_page = "{title} – page {page} – {site}"
+home_description = "Search and browse image galleries collected from the web."
+gallery_fallback = "Browse the images of “{title}”, a gallery of {count} pictures."
+image_fallback = "{title}: a picture from the “{gallery}” gallery on {site}."
+page_n = "Page {page}"
+
+[nav]
+skip = "Skip to content"
+home = "Home"
+galleries = "Galleries"
+images = "Images"
+tags = "Tags"
+main = "Main navigation"
+footer = "Footer"
+
+[lang]
+label = "Language"
+switch = "Change language"
+
+[theme]
+toggle = "Switch between light and dark theme"
+
+[home]
+search_label = "Search galleries"
+search_placeholder = "Search galleries and tags"
+search_button = "Search"
+links = "Browse"
+
+[suggest]
+galleries = "Galleries"
+tags = "Tags"
+none = "No suggestions"
+count = { one = "{count} suggestion", other = "{count} suggestions" }
+
+[search]
+title = "Search: {query}"
+title_empty = "Search"
+heading = "Results for “{query}”"
+heading_empty = "Search"
+summary = { one = "{count} gallery found", other = "{count} galleries found" }
+prompt = "Type a word or phrase to search the galleries."
+no_results = "Nothing was found for “{query}”."
+no_results_hint = "Check the spelling, try fewer or more general words, or remove some filters."
+filters = "Filters"
+sort = "Sort by"
+tag = "Tag"
+tag_any = "Any tag"
+min_images = "Minimum images"
+since = "Added"
+apply = "Apply"
+reset = "Reset filters"
+results = "Search results"
+
+[sort]
+relevance = "Relevance"
+new = "Newest"
+popular = "Most viewed"
+trending = "Trending"
+updated = "Recently updated"
+largest = "Most images"
+
+[since]
+any = "Any time"
+day = "Past 24 hours"
+week = "Past week"
+month = "Past month"
+year = "Past year"
+
+[galleries]
+title = "Galleries"
+description = "Browse the newest, most viewed and trending image galleries."
+newest = "Newest galleries"
+popular = "Most viewed galleries"
+trending = "Trending this week"
+images = "Most viewed images"
+tags = "Popular tags"
+updated = "Recently updated"
+largest = "Galleries with the most images"
+see_all = "See all"
+empty = "There are no galleries yet."
+
+[images]
+title = "Images"
+description = "The most viewed and the newest images from all galleries."
+popular = "Most viewed images"
+new = "Newest images"
+empty = "There are no images yet."
+
+[tags]
+title = "Tags"
+description = "Browse galleries by topic."
+heading = "Tag: {tag}"
+tag_title = "{tag} galleries"
+tag_description = "Image galleries tagged “{tag}”."
+galleries = { one = "{count} gallery", other = "{count} galleries" }
+empty = "There are no tags yet."
+none_here = "No galleries carry this tag."
+
+[card]
+images = { one = "{count} image", other = "{count} images" }
+views = { one = "{count} view", other = "{count} views" }
+updated = "Updated {date}"
+cover = "Cover of the gallery “{title}”"
+
+[gallery]
+images = { one = "{count} image", other = "{count} images" }
+views = { one = "{count} view", other = "{count} views" }
+updated = "Updated {date}"
+created = "Created {date}"
+empty = "This gallery has no images yet."
+list = "Images in this gallery"
+tags = "Tags"
+image_n = "{title} #{n}"
+open = "Open image"
+
+[image]
+dimensions = "Size"
+format = "Format"
+file_size = "File size"
+source = "Source"
+source_page = "Source page"
+source_hint = "Opens the website where the image was found."
+from_page = "From the page"
+download = "Download original"
+prev = "Previous image"
+next = "Next image"
+position = "Image {n} of {total}"
+similar = "Similar images"
+gallery = "Gallery"
+tags = "Tags"
+alt_fallback = "{title}, image {n}"
+pixels = "{width} × {height} px"
+
+[crumbs]
+label = "Breadcrumbs"
+
+[pager]
+label = "Pagination"
+prev = "Previous"
+next = "Next"
+page = "Page {page}"
+current = "Page {page}, current page"
+
+[viewer]
+close = "Close"
+prev = "Previous image"
+next = "Next image"
+loading = "Loading…"
+error = "The image could not be loaded."
+open_page = "Open the image page"
+
+[footer]
+copyright = "© {year} {site}"
+notice = "Not affiliated with Yandex."
+
+[error]
+home = "Back to the home page"
+retry = "Try again in {seconds} seconds."
+
+[error.e400]
+title = "Bad request"
+text = "The request could not be understood."
+
+[error.e404]
+title = "Page not found"
+text = "There is nothing at this address. It may have been moved, hidden or removed."
+
+[error.e410]
+title = "Gone"
+text = "This page has been permanently removed."
+
+[error.e421]
+title = "Wrong address"
+text = "This server does not answer for the address you used."
+
+[error.e429]
+title = "Too many requests"
+text = "You are sending requests too fast. Please wait a moment and try again."
+
+[error.e500]
+title = "Something went wrong"
+text = "The server could not complete the request. Please try again later."
+
+# Staff tools (sign-in, toolbar, dashboard, editing scripts).
+
+[staff.login]
+title = "Staff sign in"
+username = "Name"
+password = "Password"
+submit = "Sign in"
+failed = "Wrong name or password."
+throttled = "Too many attempts. Wait a moment and try again."
+error = "Sign-in failed. Try again later."
+
+[staff.bar]
+label = "Staff tools"
+signed_in = "Signed in as {name}"
+role_admin = "Admin"
+role_moderator = "Moderator"
+local = "Local access"
+dashboard = "Dashboard"
+new = "New gallery"
+search_image = "Search by image"
+jobs = "Jobs"
+logout = "Log out"
+
+[staff.action]
+create = "Create galleries"
+collect = "Collect images"
+upload = "Search by image"
+edit = "Edit"
+move = "Move and review"
+delete = "Delete"
+export = "Export"
+jobs = "Jobs"
+
+[staff.msg]
+user_added = "User added."
+user_saved = "User saved."
+password_reset = "Password changed. The user's sessions were ended."
+token_revoked = "Token revoked."
+token_created = "Token created."
+
+[staff.err]
+invalid = "Some of the values are not valid."
+self = "You cannot disable or demote your own account."
+exists = "A user with this name already exists."
+not_found = "Not found."
+password = "The password must have at least 8 characters."
+csrf = "The form expired. Reload the page and try again."
+
+[staff.dash]
+title = "Dashboard"
+jobs = "Jobs"
+jobs_empty = "No jobs yet."
+totals = "Totals"
+galleries = "Galleries"
+hidden = "Hidden galleries"
+images = "Public images"
+review = "In review"
+users = "Users"
+ai = "AI text"
+ai_off = "AI enrichment is off."
+ai_model = "Model: {model}"
+ai_auto = "automatic for new images"
+ai_none = "Not queued"
+ai_pending = "Waiting"
+ai_done = "Done"
+ai_failed = "Failed"
+ai_skipped = "Skipped"
+proxies = "Proxy pool"
+proxies_empty = "No proxies are configured; requests go out directly."
+proxy = "Proxy"
+requests = "Requests"
+failures = "Failures"
+in_flight = "Active"
+state = "State"
+healthy = "Healthy"
+resting = "Resting"
+tokens = "API tokens"
+tokens_empty = "No tokens yet."
+token_once = "Copy this token now. It is shown only once."
+token_name = "Name"
+token_user = "User"
+token_created = "Created"
+token_used = "Last used"
+token_expires = "Expires"
+token_days = "Valid for (days, optional)"
+create_token = "Create token"
+revoke = "Revoke"
+add_user = "Add user"
+role = "Role"
+actions = "Allowed actions"
+scope = "Galleries"
+scope_own = "Own galleries"
+scope_all = "All galleries"
+scope_only = "Only the listed ones"
+slugs = "Listed galleries (one slug per line)"
+after = "Images added on or after"
+before = "Images added before"
+max_jobs = "Jobs per day (empty: no limit)"
+disabled = "Disabled"
+save = "Save"
+new_password = "New password"
+reset_password = "Change password"
+
+[staff.js]
+network_error = "The server could not be reached."
+failed = "The action failed."
+cancel = "Cancel"
+ok = "OK"
+save = "Save"
+saved = "Saved."
+edit = "Edit"
+delete = "Delete"
+deleted = "Deleted."
+moved = "Moved."
+move = "Move to…"
+move_title = "Move {count} image(s) to another gallery"
+move_hint = "Enter the address or slug of the target gallery."
+target_gallery = "Target gallery"
+target_required = "Name the target gallery."
+make_visible = "Make visible"
+send_to_review = "Send to review"
+visible = "Visible"
+in_review = "In review"
+visibility = "Visibility"
+all = "All"
+filter = "Filter images"
+select = "Select images"
+done_selecting = "Done selecting"
+select_image = "Select this image"
+selected = "{count} selected"
+clear = "Clear selection"
+set_cover = "Use as cover"
+delete_image_confirm = "Delete this image for good?"
+delete_images_confirm = "Delete {count} image(s) for good?"
+delete_gallery = "Delete gallery"
+delete_gallery_confirm = "Delete the gallery “{title}” and all its images for good?"
+title = "Title"
+title_optional = "Title (optional)"
+description = "Description"
+alt = "Alternative text"
+slug = "Address (slug)"
+tags = "Tags, separated by commas"
+tags_optional = "Tags, separated by commas (optional)"
+status = "Status"
+status_public = "Public"
+status_hidden = "Hidden"
+new_gallery = "New gallery"
+new_gallery_hint = "Enter a search text or a Yandex Images address. The images are collected in the background."
+query = "Search text or Yandex Images address"
+query_again = "Another search text or address (optional)"
+query_required = "Enter a search text or an address."
+pages = "Result pages"
+limit = "Images, at most"
+bad_number = "{name} must be a whole number from {min} to {max}."
+start = "Start"
+job_started = "Started. Progress is shown in the toolbar."
+collect_more = "Collect more"
+collect_more_hint = "Searches again with the gallery’s own query unless you enter another. Pictures already saved are skipped."
+find_similar = "Find similar"
+find_similar_hint = "Looks for pictures like this one and adds them to the gallery."
+enrich = "Write AI text"
+download_json = "Download JSON"
+search_image = "Search by image"
+search_image_new = "Upload a picture to find similar images. They go into a new gallery."
+search_image_into = "Upload a picture to find similar images. They are added to this gallery."
+drop_hint = "Drop, paste ({key}) or click to choose a picture"
+picture_url = "Or the picture’s web address"
+upload_search = "Upload and search"
+picture_required = "Choose a picture or enter its web address."
+picture_type = "Choose a JPEG, PNG, GIF, WebP or BMP picture."
+picture_large = "The picture is larger than {size}."
+clipboard_empty = "The clipboard has no picture. Copy an image or its web address, then paste again."
+jobs_running = "Jobs: {count}"
+captcha_waiting = "Verification needed ({count})"
+captcha_hint = "Yandex asks for a check. Open it, solve it, then press Continue."
+open_captcha = "Open the check"
+continue = "Continue"
+stop = "Stop"
+retry = "Retry"
+job_page = "page {page} of {max}"
+job_saved = "{n} saved"
+job_review = "{n} to review"
+job_duplicates = "{n} duplicates"
+job_linked = "{n} already known"
+job_enriched = "{done} of {total} images"
+kind_search = "Search"
+kind_similar = "Similar images"
+kind_upload = "Search by image"
+kind_enrich = "AI text"
+state_queued = "queued"
+state_running = "running"
+state_verifying = "waiting for a check"
+state_done = "done"
+state_failed = "failed"
+state_cancelled = "stopped"
